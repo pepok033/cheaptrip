@@ -836,7 +836,7 @@ function renderTips(){
 function sync(){
  $("#orgb").textContent=S.org?orgT():"Dowolne w Polsce";$("#whenb").textContent=whenT("W sezonie")+(S.wk?" · "+wkT():"");
  {const ms=new Set(MSEL());let y="";$("#mpk").innerHTML=MONTHS.map(m=>{const yy=m.slice(0,4),h=yy!=y?`<span class="yr">${yy}</span>`:"";y=yy;return h+`<button type="button" class="chipb${m>LASTM?" np":""}" data-mm="${m}" aria-pressed="${ms.has(m)}"${m>LASTM?' title="Biletów jeszcze nie ma w sprzedaży"':""}>${MS[+m.slice(5)-1]}</button>`}).join("")}
- document.querySelectorAll("#wmode button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.dm==S.dm));$("#wmp").hidden=!!S.dm;$("#wdp").hidden=!S.dm;$("#d1").value=S.d1;$("#d2").value=S.d2;$("#d1").min=$("#d2").min=TODAY;
+ document.querySelectorAll("#wmode button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.dm==S.dm));$("#wmp").hidden=!!S.dm;$("#wdp").hidden=!S.dm;for(const id of ["d1","d2"])if(document.activeElement!==$("#"+id))$("#"+id).value=S[id];$("#d1").min=$("#d2").min=TODAY;
  document.querySelectorAll("#wks button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.w==S.wk));
  const sel=new Set(S.org?S.org.split(","):[]);$("#orgl3").innerHTML=Object.entries(ABRL).map(([k,n])=>{const g=ground(k);return `<label class="apc"><input type="checkbox" value="${k}"${sel.has(k)?" checked":""}> <span>${n}${g?`<small>bus ${zO(g.pl)} ${zl(g.one)} w 1 stronę</small>`:""}</span></label>`}).join("");
  $("#orgl2").innerHTML=Object.entries(ORGNOM).map(([k,n])=>`<label class="apc"><input type="checkbox" value="${k}"${sel.has(k)?" checked":""}> ${n}</label>`).join("");S.nts=NR()[1];$("#ntb").textContent=ntT();$("#ntv").textContent=S.nn;$("#ntol").querySelectorAll("[data-tol]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tol)==String(S.tol)));$("#nrg").hidden=S.tol!="r";$(".ntst").hidden=$("#ntph").hidden=S.tol=="r";
@@ -853,7 +853,10 @@ const defD=()=>{const ms=MSEL().sort();if(ms.length){S.d1=ms[0]+"-01"<TODAY?TODA
 on("#whenp","click",e=>{const t=e.target;const md=t.closest("[data-dm]");if(md){S.dm=+md.dataset.dm;if(S.dm)defD();return}
  const mm=t.closest("[data-mm]");if(mm){const s=new Set(MSEL()),v=mm.dataset.mm;s.has(v)?s.delete(v):s.add(v);S.mon=[...s].sort().join(",");return}
  if(t.closest("#whenclr")){S.mon="";S.dm=0;S.wk=0;return}if(t.closest("#whenok")){openPop("#whenp",false);return}return false});
-on("#d1","change",e=>{S.d1=e.target.value;if(S.d2&&S.d2<S.d1)S.d2=S.d1});on("#d2","change",e=>{S.d2=e.target.value;if(S.d1&&S.d2<S.d1)S.d1=S.d2});
+// daty: przyjmujemy tylko pełną, sensowną datę; przeliczamy po wyjściu z pola, nie przy każdym wpisanym znaku
+const okD=v=>/^\d{4}-\d\d-\d\d$/.test(v)&&v>=TODAY&&+v.slice(0,4)<=new Date().getFullYear()+2;
+const fixD=w=>{if(S.d1&&S.d2&&S.d2<S.d1){if(w=="d2")S.d1=S.d2;else{const t=new Date(S.d1+"T12:00Z");t.setUTCDate(t.getUTCDate()+7);S.d2=iso(t)}}};
+let DT;for(const id of ["d1","d2"]){const el=$("#"+id),cm=()=>{clearTimeout(DT);if(okD(el.value)&&el.value!=S[id]){S[id]=el.value;fixD(id);up()}};el.addEventListener("change",()=>{clearTimeout(DT);DT=setTimeout(cm,900)});el.addEventListener("blur",()=>{cm();setTimeout(sync,0)})}
 on("#wks","click",e=>{const b=e.target.closest("[data-w]");if(!b)return false;S.wk=+b.dataset.w;if(S.wk==2&&NR()[1]>4){S.tol="r";S.n1=1;S.n2=3}});
 const PB={"#orgp":"#orgb","#whenp":"#whenb","#ntp":"#ntb"};const openPop=(p,v)=>{for(const k in PB)if(k!=p||!v){$(k).hidden=true;$(PB[k]).setAttribute("aria-expanded",false)}if(v){$(p).hidden=false;$(PB[p]).setAttribute("aria-expanded",true)}};
 for(const k in PB)$(PB[k]).addEventListener("click",()=>openPop(k,$(k).hidden));const orgp=$("#orgp");
