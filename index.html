@@ -403,7 +403,7 @@ h1,h2,h3,.logo,.mood b,.styles b,.pic .ph,footer b{letter-spacing:-.01em}
 .xr em{font:800 26px var(--fd)!important;letter-spacing:0}
 .logo em{color:var(--coral)}
 
-.lgB{font:800 34px/1 var(--fd);color:#fff;letter-spacing:-.02em;text-decoration:none}.lgB b{position:relative;font-weight:800}.lgB b::after{content:"";position:absolute;left:50%;top:.02em;width:.3em;height:.3em;margin-left:-.15em;border-radius:50%;background:#d0244c}
+.lgB{font:800 34px/1 var(--fd);color:#fff;letter-spacing:-.02em;text-decoration:none}
 #grid{scroll-margin-top:16px}
 /* dodatki */
 .mini{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
@@ -469,13 +469,15 @@ h1,h2,h3,.logo,.mood b,.styles b,.pic .ph,footer b{letter-spacing:-.01em}
 .fdn{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--mute);margin-top:4px}.fdn svg{width:13px;height:13px;flex:none}
 .eat{display:inline-flex;gap:8px;align-items:center;font:500 13.5px/1.3 var(--fm);cursor:pointer;margin:6px 0 10px}.eat input{width:18px;height:18px;accent-color:var(--coral);margin:0}
 .seg.fdl{display:flex;flex-wrap:wrap}.seg.fdl button{white-space:nowrap;flex:1 1 auto}
+
+.lgA{display:inline-flex;align-items:center;gap:9px;background:#9b1230;color:#fff;font:800 22px/1 var(--fd);letter-spacing:.07em;padding:9px 16px 9px 13px;border-radius:6px;-webkit-mask:radial-gradient(circle 6px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 6px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}.lgA svg{width:17px;height:17px;fill:#fff;flex:none}.lgA i{display:block;width:0;height:18px;border-left:2px dashed rgba(255,255,255,.6)}@media(max-width:520px){.lgA{font-size:19px;padding:8px 13px 8px 11px;gap:7px}}
 </style>
 </head>
 <body>
 <noscript><p style="padding:20px;font:16px sans-serif">Cheap Trip to planer tanich wyjazdów z Polski: loty, noclegi i dojazd z cenami i źródłami, do tego ceny jedzenia. Do działania strona potrzebuje włączonego JavaScriptu.</p></noscript>
 <header class="hero band" id="top">
 <div class="in" style="width:100%">
-<nav><a class="logo" href="#top" aria-label="Cheap Trip, początek strony"><span class="lgB">cheaptr<b>ı</b>p</span></a>
+<nav><a class="logo" href="#top" aria-label="Cheap Trip, początek strony"><span class="lgA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><i></i>CHEAP TRIP</span></a>
 <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><a class="favb" href="#kiedy" style="text-decoration:none">Kiedy rezerwować</a><button class="favb" id="favb" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a5 5 0 019-3 5 5 0 019 3c-2 4.6-9 9-9 9z"/></svg><span id="favn">Ulubione</span></button></div></nav>
 <div class="hl"><h1>Dokąd lecimy?</h1><p>Cały wyjazd z ceną: lot, nocleg na te daty i dojazd z lotniska, a obok ile wydasz na jedzenie. Przy każdej cenie piszemy, skąd pochodzi.</p><span class="fresh"><i></i><span id="fresh">Ceny lotów sprawdzone dziś</span></span></div>
 <form class="search" id="search" onsubmit="return false" aria-label="Twój wyjazd">
