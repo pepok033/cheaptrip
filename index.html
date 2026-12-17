@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cheap Trip: tanie wyjazdy, przygoda czy relaks</title>
 <meta name="description" content="Wpisujesz, kiedy masz wolne i skąd możesz wylecieć, a dostajesz gotowy wyjazd z ceną: lot, nocleg na te daty i dojazd, a do tego ceny jedzenia. Ceny lotów aktualizowane codziennie, każda cena ze źródłem.">
-<link rel="canonical" href="https://pepok033.github.io/cheaptrip/">
+<link rel="canonical" href="https://cheaptrip.pl/">
 <meta name="theme-color" content="#9b1230">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -15,12 +15,12 @@
 <meta property="og:site_name" content="Cheap Trip">
 <meta property="og:title" content="Cheap Trip: cały wyjazd z ceną, przygoda czy relaks">
 <meta property="og:description" content="Wpisujesz, kiedy masz wolne i skąd możesz wylecieć, a dostajesz gotowy wyjazd z ceną: lot, nocleg na te daty i dojazd, a do tego ceny jedzenia. Ceny lotów aktualizowane codziennie, każda cena ze źródłem.">
-<meta property="og:url" content="https://pepok033.github.io/cheaptrip/">
-<meta property="og:image" content="https://pepok033.github.io/cheaptrip/og.jpg">
+<meta property="og:url" content="https://cheaptrip.pl/">
+<meta property="og:image" content="https://cheaptrip.pl/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://pepok033.github.io/cheaptrip/og.jpg">
+<meta name="twitter:image" content="https://cheaptrip.pl/og.jpg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="img/hero.webp" as="image" media="(min-width:701px)">
 <link rel="preload" href="img/t/algarve.webp" as="image" media="(max-width:700px)">
@@ -1030,7 +1030,7 @@ function showLive(v){if(!$("#ans"))return;$("#chkn").textContent=`Sprawdzone dzi
 const PRE=new Set();const pre=e=>{const c=e.target.closest&&e.target.closest(".card");if(c&&!PRE.has(c.dataset.id)&&HAS.has(c.dataset.id)){PRE.add(c.dataset.id);new Image().src=`img/${c.dataset.id}.jpg`}};$("#grid").addEventListener("pointerover",pre,{passive:true});$("#grid").addEventListener("touchstart",pre,{passive:true});
 let XS=new Map(),SHOW=[];const onx=(s,e,f)=>$(s).addEventListener(e,f);
 // ---- dodatki: wysyłanie znajomym, porównanie, losowanie, historia cen, przed wyjazdem, mapa
-const SITE="https://pepok033.github.io/cheaptrip/";
+const SITE="https://cheaptrip.pl/";
 function mini(d){const c=S.cmp.includes(d.id);return `<div class="mini"><button type="button" data-share="${d.id}">${ic("send","")}Wyślij znajomym</button><button type="button" data-cmp="${d.id}" aria-pressed="${c}">${ic("cmp","")}${c?"W porównaniu":"Porównaj"}</button></div>`}
 const shareURL=id=>{const p=new URLSearchParams();for(const k of SK2){const v=S[k];if(v===undefined||v===null||v===""||(Array.isArray(v)&&!v.length))continue;p.set(k,Array.isArray(v)?v.join(","):String(v))}const q=p.toString();return SITE+(q?"?"+q:"")+(id?"#"+id:"")};
 const shareTxt=d=>{const x=XS.get(d.id),f=x&&x.f,t=f&&(x.t||trip(d,f));let s=`${d.name} (${d.country.split(" (")[0]})`;if(f&&t)s+=`: ${zl(t.total)} za osobę${t.full?(S.eat?" za cały wyjazd (lot, nocleg, jedzenie, dojazd)":" za lot, nocleg i dojazd"):" za lot w 2 strony"}${t.full&&!S.eat&&t.food!=null?`, jedzenie ok. ${zl(t.food)} na osobę`:""}, ${sdt(f.out)}–${sdt(f.back)}, ${zO(f.from)}`;return s+"."};
@@ -1109,7 +1109,7 @@ document.addEventListener("click",e=>{const s=e.target.closest("[data-share]");i
  const c=e.target.closest("[data-cmp]");if(c){e.preventDefault();e.stopPropagation();const id=c.dataset.cmp;if(S.cmp.includes(id))S.cmp=S.cmp.filter(x=>x!=id);else{if(S.cmp.length>=3){pulse("Porównasz maksymalnie 3 wyjazdy");return}S.cmp=[...S.cmp,id]}save();document.querySelectorAll(`[data-cmp="${id}"]`).forEach(b=>{const p=S.cmp.includes(id);b.setAttribute("aria-pressed",p);b.lastChild.textContent=p?"W porównaniu":"Porównaj"});cmpBar();return}
  if(e.target.closest("#cmpgo")){cmpOpen();return}if(e.target.closest("#cmpx")){S.cmp=[];save();render();return}},true);
 // aplikacja na telefon (działa na stronie publicznej, nie w podglądzie)
-if("serviceWorker" in navigator&&location.protocol=="https:"&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol=="https:"&&/(github\.io|cheaptrip\.pl)$/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{});
 
 
 let CALM=null;
