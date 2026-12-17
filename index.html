@@ -6,7 +6,7 @@
 <title>Cheap Trip: tanie wyjazdy, przygoda czy relaks</title>
 <meta name="description" content="Wpisujesz, kiedy masz wolne i skąd możesz wylecieć, a dostajesz gotowy wyjazd z ceną: lot, nocleg na te daty, jedzenie i dojazd. Ceny lotów aktualizowane codziennie, każda cena ze źródłem.">
 <link rel="canonical" href="https://pepok033.github.io/cheaptrip/">
-<meta name="theme-color" content="#d7263d">
+<meta name="theme-color" content="#9b1230">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -31,7 +31,7 @@
 @font-face{font-family:'Sofia Sans Condensed';font-style:normal;font-weight:700 800;font-display:swap;src:url(fonts/SofiaSansCondensed-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Sofia Sans Condensed';font-style:normal;font-weight:700 800;font-display:swap;src:url(fonts/SofiaSansCondensed-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0c10);--bg2:light-dark(#f2f2ef,#101116);--card:light-dark(#ffffff,#16171d);--ink:light-dark(#111216,#f2f2f0);--mute:light-dark(#5c5e66,#a5a8b2);--deep:#111216;--sea:#d7263d;--seaink:light-dark(#d7263d,#ff8a99);--coral:#d7263d;--onacc:#fff;--coralink:light-dark(#d7263d,#ff8a99);--line:light-dark(#e3e3de,#2b2d36);--chip:light-dark(#f0f0ec,#22242c);--ok:light-dark(#d7263d,#ff8a99);--sel:light-dark(#111216,#d7263d);--onsel:#fff;--panel:light-dark(#d7263d,#5a0c1a);--soft:light-dark(#fff6d1,#2e2a12)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0c10);--bg2:light-dark(#f2f2ef,#101116);--card:light-dark(#ffffff,#16171d);--ink:light-dark(#111216,#f2f2f0);--mute:light-dark(#5c5e66,#a5a8b2);--deep:#111216;--sea:#9b1230;--seaink:light-dark(#9b1230,#f08aa0);--coral:#9b1230;--onacc:#fff;--coralink:light-dark(#9b1230,#f08aa0);--line:light-dark(#e3e3de,#2b2d36);--chip:light-dark(#f0f0ec,#22242c);--ok:light-dark(#9b1230,#f08aa0);--sel:light-dark(#111216,#9b1230);--onsel:#fff;--panel:light-dark(#9b1230,#4a0816);--soft:light-dark(#fff6d1,#2e2a12)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{scroll-padding-top:20px}
@@ -43,7 +43,7 @@ svg.i{width:18px;height:18px;flex:none;vertical-align:-3px;fill:none;stroke:curr
 .in{max-width:1240px;margin:0 auto}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 /* hero */
-.hero{position:relative;color:#fff;background:#7a0f22 url(img/hero.webp) center 60%/cover;min-height:min(640px,82svh);display:flex;flex-direction:column}
+.hero{position:relative;color:#fff;background:#5e0a1c url(img/hero.webp) center 60%/cover;min-height:min(640px,82svh);display:flex;flex-direction:column}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0c14cc 0%,#0b0c1433 38%,#0b0c1400 55%,#0b0c14d9 100%)}
 .hero>*{position:relative}.hero>.in{display:flex;flex-direction:column;flex:1}
 nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px}
@@ -55,7 +55,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
 .favb[aria-pressed=true]{background:#fff;color:var(--deep)}
 .hl{margin:auto 0 0;padding:40px 0 26px;max-width:760px}
 .hl h1{font-size:clamp(42px,7vw,84px);text-shadow:0 2px 30px #0006}
-.hl p{font-size:clamp(17px,1.6vw,20px);margin:12px 0 0;max-width:52ch;color:#ffe8eb;text-shadow:0 1px 12px #0008}
+.hl p{font-size:clamp(17px,1.6vw,20px);margin:12px 0 0;max-width:52ch;color:#fbe9ed;text-shadow:0 1px 12px #0008}
 .search{background:var(--card);color:var(--ink);border-radius:22px;padding:14px;box-shadow:0 24px 60px #0b0c1466;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,.9fr) minmax(0,.9fr) auto;gap:4px;margin-bottom:-56px;position:relative;z-index:3}
 .fld{padding:6px 12px;border-radius:14px;display:flex;flex-direction:column;justify-content:center;min-height:62px}
 .fld+.fld{border-left:1px solid var(--line)}
@@ -75,7 +75,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
 .mood{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding-bottom:36px}
 @media(max-width:900px){.mood{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.mood{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.mood button{position:relative;border:0;padding:0;border-radius:18px;overflow:hidden;aspect-ratio:4/5;cursor:pointer;background:#7a0f22 center/cover;color:#fff;text-align:start;box-shadow:0 6px 18px #1112161f}
+.mood button{position:relative;border:0;padding:0;border-radius:18px;overflow:hidden;aspect-ratio:4/5;cursor:pointer;background:#5e0a1c center/cover;color:#fff;text-align:start;box-shadow:0 6px 18px #1112161f}
 .mood button::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 40%,#0b0c14e6)}
 .mood b{position:absolute;left:12px;right:12px;bottom:28px;z-index:1;font:400 22px/1.05 var(--fd)}
 .mood small{position:absolute;left:12px;right:12px;bottom:9px;z-index:1;font-size:13px;opacity:.9}
@@ -94,7 +94,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
 .rng{display:flex;align-items:center;gap:10px}.rng input{flex:1;accent-color:var(--coral);min-height:44px}.rng b{white-space:nowrap}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:22px}
 .card{position:relative;cursor:pointer;display:flex;flex-direction:column;gap:10px}
-.pic{position:relative;aspect-ratio:4/3.2;border-radius:20px;overflow:hidden;background:linear-gradient(150deg,var(--g1,#d7263d),var(--g2,#111216))}
+.pic{position:relative;aspect-ratio:4/3.2;border-radius:20px;overflow:hidden;background:linear-gradient(150deg,var(--g1,#9b1230),var(--g2,#111216))}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 @media(prefers-reduced-motion:no-preference){.pic img{transition:transform .5s}.card:hover .pic img{transform:scale(1.05)}}
 .pic .ph{position:absolute;inset:0;display:grid;place-items:center;color:#ffffffd9;font:400 clamp(28px,3vw,40px)/1 var(--fd);text-align:center;padding:20px}
@@ -104,7 +104,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
 .price b{font:400 34px var(--fd)}.price small{display:block;font-size:13px;font-weight:600;opacity:.9;margin-top:4px}
 .bdg{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:5px;z-index:1;max-width:75%}
 .bdg span{background:#ffffffeb;color:#111216;font-weight:800;font-size:12.5px;border-radius:99px;padding:4px 10px}
-.bdg .mega{background:var(--coral);color:var(--onacc)}.bdg .risk{background:#b3261e;color:#fff}.bdg .pk{background:#d7263d;color:#fff}
+.bdg .mega{background:var(--coral);color:var(--onacc)}.bdg .risk{background:#b3261e;color:#fff}.bdg .pk{background:#9b1230;color:#fff}
 .heart{position:absolute;right:10px;top:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#ffffffe0;color:#111216;display:grid;place-items:center;cursor:pointer}
 .heart svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2}
 .heart[aria-pressed=true]{color:var(--coral)}.heart[aria-pressed=true] svg{fill:currentColor}
@@ -115,18 +115,18 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
 .facts .i{width:16px;height:16px;color:var(--seaink)}
 .fly{font-size:14px;color:var(--mute);display:flex;gap:6px;align-items:flex-start}.fly b{color:var(--coralink)}
 .split{display:flex;height:6px;border-radius:9px;overflow:hidden;background:var(--chip)}
-.split i{display:block}.s1{background:var(--sea)}.s2{background:#f7b7c0}.s3{background:#7a0f22}.s4{background:#9a9da8}
+.split i{display:block}.s1{background:var(--sea)}.s2{background:#ecb8c4}.s3{background:#5e0a1c}.s4{background:#9a9da8}
 .leg{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute)}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
-.far{margin:26px 0 0;background:var(--panel);color:#ffe8eb;border-radius:20px;padding:20px 22px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.far{margin:26px 0 0;background:var(--panel);color:#fbe9ed;border-radius:20px;padding:20px 22px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .far h3{font-size:26px;color:#fff}.far p{margin:4px 0 0;max-width:62ch}
 .btn{border:0;border-radius:99px;min-height:46px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px;padding:0 20px;background:var(--coral);color:var(--onacc)}
 .btn.w{background:#fff;color:var(--deep)}.btn.l{background:var(--chip);color:var(--ink)}.btn:disabled{opacity:.6}
 .empty{padding:40px;text-align:center;color:var(--mute);background:var(--bg2);border-radius:20px}
 /* ranking */
 .fresh{display:inline-flex;gap:8px;align-items:center;background:#ffffff26;border:1px solid #ffffff55;border-radius:99px;padding:5px 12px;font-size:13.5px;font-weight:700;margin-top:14px;backdrop-filter:blur(4px)}
-.fresh i{width:8px;height:8px;border-radius:50%;background:#ff3b52;display:block}
+.fresh i{width:8px;height:8px;border-radius:50%;background:#d0244c;display:block}
 .styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.styles button{position:relative;border:0;padding:0;border-radius:22px;overflow:hidden;aspect-ratio:16/10;cursor:pointer;background:#7a0f22 center/cover;color:#fff;text-align:start}
+.styles button{position:relative;border:0;padding:0;border-radius:22px;overflow:hidden;aspect-ratio:16/10;cursor:pointer;background:#5e0a1c center/cover;color:#fff;text-align:start}
 .styles button::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 30%,#0b0c14f0)}
 .styles b{position:absolute;left:18px;right:18px;bottom:40px;z-index:1;font:400 clamp(24px,2.6vw,34px)/1.05 var(--fd)}
 .styles small{position:absolute;left:18px;right:18px;bottom:14px;z-index:1;font-size:14px;opacity:.92}
@@ -146,10 +146,10 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
 .tips{padding-block:clamp(36px,5vw,64px)}
 .tg2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
 .tp{background:var(--chip);border-radius:18px;padding:16px 18px}.tp h3{font-size:22px;margin-bottom:6px}.tp p{margin:0 0 6px}.tp a{font-size:13.5px;color:var(--seaink);font-weight:700}
-.tp.pk{background:var(--panel);color:#ffe8eb}.tp.pk h3{color:#fff}.tp.pk a{color:#fff}.tp.pk .d{font-weight:800;color:#fff}
+.tp.pk{background:var(--panel);color:#fbe9ed}.tp.pk h3{color:#fff}.tp.pk a{color:#fff}.tp.pk .d{font-weight:800;color:#fff}
 .mgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;margin:8px 0 4px}
 .mc{border:0;background:var(--chip);border-radius:12px;padding:6px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12.5px;min-height:150px;justify-content:flex-end;color:var(--ink)}
-.mc .pb{width:70%;border-radius:4px 4px 2px 2px;background:#f7b7c0}
+.mc .pb{width:70%;border-radius:4px 4px 2px 2px;background:#ecb8c4}
 .mc.best .pb{background:var(--sea)}.mc.sel{outline:2.5px solid var(--coral)}
 .mc b{font-size:12px}.mc .t{font-weight:800}.mc .w{color:var(--seaink);font-weight:700}
 .mc .pr2{font-weight:800;font-size:11.5px}
@@ -160,14 +160,14 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
 .dots{display:flex;gap:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}.dots span b{color:var(--ink)}
 .src{font-size:13px;color:var(--mute)}.src a{color:var(--seaink)}
 
-.rank{background:var(--panel);color:#ffe8eb;padding-block:clamp(36px,5vw,64px);margin-top:40px}
-.rank h2{font-size:clamp(30px,3.6vw,44px);color:#fff}.rank>.in>p{margin:6px 0 20px;color:#f7b7c0}
+.rank{background:var(--panel);color:#fbe9ed;padding-block:clamp(36px,5vw,64px);margin-top:40px}
+.rank h2{font-size:clamp(30px,3.6vw,44px);color:#fff}.rank>.in>p{margin:6px 0 20px;color:#ecb8c4}
 .bars{display:grid;gap:8px}
 .bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:12px;align-items:center;background:none;border:0;color:inherit;text-align:start;cursor:pointer;padding:2px 0}
 .bar span{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar div{display:flex;align-items:center;gap:8px}
-.bar i{display:block;height:24px;border-radius:6px;background:linear-gradient(90deg,#d7263d,#ff8a99)}
-.bar:first-child i{background:linear-gradient(90deg,#7a0f22,#d7263d)}
+.bar i{display:block;height:24px;border-radius:6px;background:linear-gradient(90deg,#9b1230,#f08aa0)}
+.bar:first-child i{background:linear-gradient(90deg,#5e0a1c,#9b1230)}
 .bar em{font-style:normal;font-weight:800;white-space:nowrap}
 footer{background:#08090c;color:#a5a8b2;font-size:14px;padding-block:28px 40px}
 footer .in{display:grid;gap:8px}footer b{color:#fff;font:400 24px var(--fd)}
@@ -175,7 +175,7 @@ footer .in{display:grid;gap:8px}footer b{color:#fff;font:400 24px var(--fd)}
 dialog{border:0;padding:0;width:min(880px,100vw);max-width:100vw;max-height:94dvh;border-radius:26px;background:var(--card);color:var(--ink);box-shadow:0 30px 80px #000a;overflow:auto}
 dialog::backdrop{background:#0b0c14cc;backdrop-filter:blur(3px)}
 @media(max-width:700px){dialog{width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}}
-.dh{position:relative;height:clamp(230px,42vw,380px);background:linear-gradient(150deg,var(--g1,#d7263d),var(--g2,#111216))}
+.dh{position:relative;height:clamp(230px,42vw,380px);background:linear-gradient(150deg,var(--g1,#9b1230),var(--g2,#111216))}
 .dh img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
 .dh::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 35%,#0b0c14e6)}
 .dh .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111216;font-size:20px;cursor:pointer;z-index:2}
@@ -216,9 +216,9 @@ label.it{cursor:pointer}label.it input{width:24px;height:24px;accent-color:var(-
 .links{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .links a{text-decoration:none;font-weight:800;font-size:15px;background:var(--chip);border-radius:99px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
 .links a.m{background:var(--coral);color:var(--onacc)}
-.live{background:var(--panel);color:#ffe8eb;border-radius:20px;padding:18px;margin:18px 0 0}
-.live h3{color:#fff;margin:0 0 4px}.live .note{color:#f7b7c0}
-.live .it{background:#ffffff14}.live .it small,.live .pr small{color:#f7b7c0}.live a{color:#ff8a99}
+.live{background:var(--panel);color:#fbe9ed;border-radius:20px;padding:18px;margin:18px 0 0}
+.live h3{color:#fff;margin:0 0 4px}.live .note{color:#ecb8c4}
+.live .it{background:#ffffff14}.live .it small,.live .pr small{color:#ecb8c4}.live a{color:#f08aa0}
 .live table td{border-color:#ffffff22}
 table{width:100%;border-collapse:collapse}td{padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top}
 td:last-child{text-align:end;font-weight:800;padding-left:10px;white-space:nowrap}
@@ -275,7 +275,7 @@ nav .favb{min-height:38px;padding:0 12px;font-size:13.5px}nav>div{flex-direction
 .brk .miss{color:var(--mute);font-style:italic}
 .bdg .gemb{background:#6b3fd1;color:#fff}
 .via{display:flex;gap:6px;align-items:flex-start;font-size:13.5px;color:var(--seaink);font-weight:600}.via .i{flex:none;margin-top:1px}
-.chips .wd2,.chips .wd3{background:light-dark(#ffe8eb,#7a0f22);color:light-dark(#7a0f22,#f7b7c0)}
+.chips .wd2,.chips .wd3{background:light-dark(#fbe9ed,#5e0a1c);color:light-dark(#5e0a1c,#ecb8c4)}
 .chips .wd0{background:light-dark(#fde8e6,#4a1712);color:light-dark(#9c1c12,#ffb4a9)}
 .warn.bad{background:light-dark(#fde8e6,#4a1712)}
 .fdl{margin:12px 0 4px}
@@ -284,9 +284,9 @@ nav .favb{min-height:38px;padding:0 12px;font-size:13.5px}nav>div{flex-direction
 .srcs ul{margin:8px 0 2px;padding-left:18px}.srcs li{margin:4px 0}
 .mlg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mute);margin:4px 0 2px;align-items:center}
 .mlg span{display:inline-flex;align-items:center;gap:5px}.mlg svg{width:14px;height:14px}.mlg .w{color:var(--seaink)}
-.mlg .sw{display:inline-block;width:10px;height:14px;border-radius:3px}.pbk{background:#f7b7c0}
+.mlg .sw{display:inline-block;width:10px;height:14px;border-radius:3px}.pbk{background:#ecb8c4}
 .st{color:light-dark(#a35f00,#f0b44c);font-size:11px;margin-right:1px}
-.mc .pb.none{height:2px;opacity:.35}.mc.best .pb{background:#f7b7c0}
+.mc .pb.none{height:2px;opacity:.35}.mc.best .pb{background:#ecb8c4}
 .mc .pr2{font-variant-numeric:tabular-nums}
 .brk .abr{display:flex;gap:5px;align-items:center;color:var(--ink);font-size:13px;margin-bottom:3px}.brk .abr svg{width:14px;height:14px;flex:none}.brk .abr b{color:var(--seaink)}
 .pop .ph .phn{display:block;text-transform:none;letter-spacing:0;font-weight:500;font-size:12px;margin-top:2px}
@@ -317,7 +317,7 @@ nav .favb{min-height:38px;padding:0 12px;font-size:13.5px}nav>div{flex-direction
 @media (max-width:700px){.dh .x{position:fixed;box-shadow:0 4px 14px rgba(0,0,0,.25)}}
 .stp button{width:40px;height:40px}
 .db,.pane{overflow-wrap:anywhere}
-.lv{color:light-dark(#d7263d,#ff8a99)}
+.lv{color:light-dark(#9b1230,#f08aa0)}
 @media (max-width:700px){.tabs{padding-right:56px}}
 /* ===== v2: styl biletu lotniczego ===== */
 :root{--fd:"Sofia Sans Condensed","Arial Narrow",system-ui,sans-serif;--fm:"Instrument Sans",system-ui,sans-serif;--r:10px;--paper:light-dark(#ffffff,#14151b)}
@@ -403,7 +403,7 @@ h1,h2,h3,.logo,.mood b,.styles b,.pic .ph,footer b{letter-spacing:-.01em}
 .xr em{font:800 26px var(--fd)!important;letter-spacing:0}
 .logo em{color:var(--coral)}
 
-.lgB{font:800 34px/1 var(--fd);color:#fff;letter-spacing:-.02em;text-decoration:none}.lgB b{position:relative;font-weight:800}.lgB b::after{content:"";position:absolute;left:50%;top:.02em;width:.3em;height:.3em;margin-left:-.15em;border-radius:50%;background:#ff3b52}
+.lgB{font:800 34px/1 var(--fd);color:#fff;letter-spacing:-.02em;text-decoration:none}.lgB b{position:relative;font-weight:800}.lgB b::after{content:"";position:absolute;left:50%;top:.02em;width:.3em;height:.3em;margin-left:-.15em;border-radius:50%;background:#d0244c}
 #grid{scroll-margin-top:16px}
 /* dodatki */
 .mini{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
@@ -450,6 +450,22 @@ h1,h2,h3,.logo,.mood b,.styles b,.pic .ph,footer b{letter-spacing:-.01em}
 .cmpt td{font-weight:400;text-align:left}.cmpt{table-layout:fixed}
 @media(max-width:600px){.cmpt{min-width:0}.cmpt thead th button{font-size:18px}.cmpt td b{font-size:19px}.cmpd .scroll{padding:0 10px}}
 .mini button{text-decoration:none}
+#grid:not(.own):has(.pre) .sk,#grid:not(.own):has(.pre) .skn{display:none}#grid.own .pre{display:none}
+.mini button,.mini button *{text-decoration:none!important}
+.qs{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink);font:500 16px var(--fm);width:230px;max-width:100%}
+.qs:focus-visible{outline:2px solid var(--coral);outline-offset:1px}
+@media(max-width:700px){.qs{width:100%;order:-1}}
+.cal{margin:14px 0}.cal h3{margin:0 0 8px}
+.calm{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.calm button{flex:none;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px var(--fm);cursor:pointer}
+.calm button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:6px}
+.calg i{font-style:normal;font-size:12px;color:var(--mute);text-align:center;padding:2px 0}
+.calg a,.calg span{display:grid;place-items:center;align-content:center;min-height:50px;border-radius:8px;text-decoration:none;color:var(--ink);background:var(--chip);line-height:1.15}
+.calg span{background:transparent}.calg span.no{color:var(--mute);opacity:.5}
+.calg b{font-size:12px;font-weight:600}.calg small{font:800 15px var(--fd)}
+.calg a.lo{background:var(--coral);color:var(--onacc)}
+.calg a:hover,.calg a:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 </style>
 </head>
 <body>
@@ -485,8 +501,8 @@ h1,h2,h3,.logo,.mood b,.styles b,.pic .ph,footer b{letter-spacing:-.01em}
 </section>
 <main class="res band" id="res">
 <div class="in">
-<div class="rh"><div><h2 id="rt">Wyjazdy</h2><p id="rs"></p></div>
-<div class="tools"><button class="pill" id="rnd" title="Wylosuj jeden z wyjazdów, które pasują do twoich filtrów">Losuj wyjazd</button><span class="seg" role="group" aria-label="Widok wyników"><button class="pill" id="vl" aria-pressed="true">Lista</button><button class="pill" id="vm" aria-pressed="false">Mapa</button></span><button class="pill" id="fb" aria-expanded="false" aria-controls="filt">Filtry</button><select id="sort" aria-label="Sortuj"><option value="cost">Najtańszy cały wyjazd</option><option value="fl">Najtańszy lot</option><option value="lv">Najmniej urlopu</option><option value="air">Najcieplej</option><option value="wat">Najcieplejsze morze</option><option value="dry">Najmniej deszczu</option></select></div></div>
+<div class="rh"><div><h2 id="rt">Wyjazdy</h2><p id="rs">56 kierunków · najlepszy sezon, najtańszy lot · 3 noce · 2 os. · z dowolnego lotniska w Polsce</p></div>
+<div class="tools"><input type="search" id="q" class="qs" placeholder="Szukaj: Porto, Japonia…" aria-label="Szukaj kierunku" autocomplete="off"><button class="pill" id="rnd" title="Wylosuj jeden z wyjazdów, które pasują do twoich filtrów">Losuj wyjazd</button><span class="seg" role="group" aria-label="Widok wyników"><button class="pill" id="vl" aria-pressed="true">Lista</button><button class="pill" id="vm" aria-pressed="false">Mapa</button></span><button class="pill" id="fb" aria-expanded="false" aria-controls="filt">Filtry</button><select id="sort" aria-label="Sortuj"><option value="cost">Najtańszy cały wyjazd</option><option value="fl">Najtańszy lot</option><option value="lv">Najmniej urlopu</option><option value="air">Najcieplej</option><option value="wat">Najcieplejsze morze</option><option value="dry">Najmniej deszczu</option></select></div></div>
 <div class="filt" id="filt" hidden>
 <div><label for="bud">Cały wyjazd maks. na osobę</label><div class="rng"><input type="range" id="bud" min="100" max="15000" step="100"><b id="budv"></b></div></div>
 <div><label for="reg">Region</label><select id="reg"><option value="">Cały świat</option><option value="europa">Europa</option><option value="afryka">Afryka</option><option value="bliski-wschod">Bliski Wschód</option><option value="azja">Azja</option><option value="ameryki">Ameryki</option><option value="polnoc">Daleka północ</option></select></div>
@@ -494,7 +510,79 @@ h1,h2,h3,.logo,.mood b,.styles b,.pic .ph,footer b{letter-spacing:-.01em}
 <div><label for="std">Standard noclegu</label><select id="std"><option value="">Najtaniej, ocena 4+/5</option><option value="3">Średnia półka</option><option value="4">Komfort, ocena 4,5+/5</option></select></div>
 <div><label for="onlyp">Ceny lotów</label><select id="onlyp"><option value="0">Pokaż wszystkie kierunki</option><option value="1">Tylko z ceną lotu na ten termin</option></select></div>
 </div>
-<div class="grid" id="grid" aria-busy="true"><article class="card sk" aria-hidden="true"><div class="pic"></div><div class="cb"><i></i><i></i><i class="w"></i></div></article><article class="card sk" aria-hidden="true"><div class="pic"></div><div class="cb"><i></i><i></i><i class="w"></i></div></article><article class="card sk" aria-hidden="true"><div class="pic"></div><div class="cb"><i></i><i></i><i class="w"></i></div></article><p class="skn">Ładuję ceny lotów i noclegów…</p></div>
+<div class="grid" id="grid" aria-busy="true"><article class="card sk" aria-hidden="true"><div class="pic"></div><div class="cb"><i></i><i></i><i class="w"></i></div></article><article class="card sk" aria-hidden="true"><div class="pic"></div><div class="cb"><i></i><i></i><i class="w"></i></div></article><article class="card sk" aria-hidden="true"><div class="pic"></div><div class="cb"><i></i><i></i><i class="w"></i></div></article><!--pre--><article class="card pre" data-id="fez" tabindex="0" aria-label="Fez, 1161 zł za osobę">
+<div class="pic" style="--g1:#f2a541;--g2:#b5481b"><img src="img/s/fez.webp" srcset="img/s/fez.webp 480w, img/t/fez.webp 800w" sizes="(max-width:700px) 160px, 400px" alt="" width="800" height="500" decoding="async" onload="this.classList.add('ld')" fetchpriority="high" class="">
+<div class="bdg"><span class="pk">dobry termin</span></div>
+<button class="heart" data-fav="fez" aria-pressed="false" aria-label="Dodaj do ulubionych: Fez"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 019-3 5 5 0 019 3c-2 4.6-9 9-9 9z"></path></svg></button>
+<span class="gemb">+ 1 wypad z lotniska</span></div>
+<div class="cb"><div><div class="ct">🇲🇦 Maroko</div><h3>Fez</h3><div class="tg">Największy średniowieczny labirynt świata, 4 godziny lotu</div></div>
+<div class="facts"><span title="Średnia temperatura w dzień"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>18°C</span><span title="Dni z deszczem w miesiącu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a5 5 0 1110-1 4 4 0 010 8H7a4 4 0 010-7z"></path></svg>6 dni</span><span class="note">sty</span></div>
+<div class="tix"><div class="tr1"><span class="rt">KRK <i>→</i> FEZ</span><span class="dt">29.01–01.02</span></div>
+<div class="tr2">Ryanair i inne · 1 przesiadka · z Krakowa · 3 noce · <b class="lv">2 dni urlopu</b></div>
+<div class="tsum"><b>1161 zł</b><small>cały wyjazd za osobę</small></div>
+<div class="brk" title="Nocleg: Riad Mazar Fes, Vio.com, najtaniej, ocena 4+/5, 1 pokój na 2 os. Jedzenie: Standard, ceny z Numbeo. Dojazd: lotnisko–centrum w obie strony. Źródła wszystkich cen: w szczegółach, zakładka Koszt."><span>lot <b>394 zł</b></span><span>nocleg <b>489 zł</b></span><span>jedzenie <b>274 zł</b></span><span>dojazd <b>3 zł</b></span><small>nocleg: Riad Mazar Fes, 4,9/5, 326 zł/noc (Vio.com, termin 8 sty–11 sty)</small></div></div>
+<div class="acts"><a class="btn sm c" href="https://www.aviasales.com/search/KRK2901FEZ01022?marker=823573&amp;currency=pln&amp;locale=pl" target="_blank" rel="noopener" title="Ten lot w wyszukiwarce Aviasales, z datami i liczbą osób"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-7-6 11-4-4-4 3z"></path></svg>Kup lot</a><a class="btn sm" href="https://www.booking.com/searchresults.pl.html?ss=Fez&amp;checkin=2027-01-29&amp;checkout=2027-02-01&amp;group_adults=2&amp;no_rooms=1&amp;selected_currency=PLN&amp;order=price&amp;nflt=review_score%3D80" target="_blank" rel="noopener" title="Booking, tanio, ocena 8+ na Booking: pt., 29 sty – pon., 1 lut, 2 os."><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-3a3 3 0 00-3-3h-7v6"></path><circle cx="7" cy="11" r="2"></circle></svg>Noclegi na Booking</a><small class="aff">link partnerski</small></div><div class="mini"><button type="button" data-share="fez"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 10.5l7 2.5 2.5 7z"></path><path d="M10 13l11-10"></path></svg>Wyślij znajomym</button><button type="button" data-cmp="fez" aria-pressed="false"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v14H4zM14 5h6v14h-6z"></path></svg>Porównaj</button></div></div>
+</article><article class="card pre" data-id="brasov-transylwania" tabindex="0" aria-label="Braszów i Transylwania, 1339 zł za osobę">
+<div class="pic" style="--g1:#1fa7c9;--g2:#0a4a6b"><img src="img/s/brasov-transylwania.webp" srcset="img/s/brasov-transylwania.webp 480w, img/t/brasov-transylwania.webp 800w" sizes="(max-width:700px) 160px, 400px" alt="" width="800" height="500" decoding="async" onload="this.classList.add('ld')" fetchpriority="high" class="">
+<div class="bdg"><span class="pk">dobry termin</span></div>
+<button class="heart" data-fav="brasov-transylwania" aria-pressed="false" aria-label="Dodaj do ulubionych: Braszów i Transylwania"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 019-3 5 5 0 019 3c-2 4.6-9 9-9 9z"></path></svg></button>
+</div>
+<div class="cb"><div><div class="ct">🇷🇴 Rumunia</div><h3>Braszów i Transylwania</h3><div class="tg">Bran, Sighișoara i średniowieczne miasteczka Karpat</div></div>
+<div class="facts"><span title="Średnia temperatura w dzień"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>23°C</span><span title="Dni z deszczem w miesiącu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a5 5 0 1110-1 4 4 0 010 8H7a4 4 0 010-7z"></path></svg>7 dni</span><span class="note">wrz</span></div>
+<div class="tix"><div class="tr1"><span class="rt">GDN <i>→</i> OTP</span><span class="dt">10.09–13.09</span></div>
+<div class="tr2">Ryanair · z Gdańska · 3 noce · <b class="lv">2 dni urlopu</b></div>
+<div class="tsum"><b>1339 zł</b><small>wyjazd za osobę (bez dojazdu)</small></div>
+<div class="brk" title="Nocleg: Casa Chitic, Agoda.com, najtaniej, ocena 4+/5, 1 pokój na 2 os. Jedzenie: Standard, ceny z Numbeo. Dojazd: lotnisko–centrum w obie strony. Źródła wszystkich cen: w szczegółach, zakładka Koszt."><span>lot <b>334 zł</b></span><span>nocleg <b>362 zł</b></span><span>jedzenie <b>643 zł</b></span><span class="miss">dojazd: brak danych</span><small>nocleg: Casa Chitic, 4,6/5, 241 zł/noc (Agoda.com, termin 10 wrz–13 wrz)</small></div></div>
+<div class="acts"><a class="btn sm c" href="https://www.ryanair.com/pl/pl/trip/flights/select?adults=2&amp;teens=0&amp;children=0&amp;infants=0&amp;dateOut=2027-09-10&amp;dateIn=2027-09-13&amp;isReturn=true&amp;originIata=GDN&amp;destinationIata=OTP" target="_blank" rel="noopener" title="Ryanair z wpisanymi datami i liczbą osób"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-7-6 11-4-4-4 3z"></path></svg>Kup lot</a><a class="btn sm" href="https://www.booking.com/searchresults.pl.html?ss=Brasz%C3%B3w&amp;checkin=2027-09-10&amp;checkout=2027-09-13&amp;group_adults=2&amp;no_rooms=1&amp;selected_currency=PLN&amp;order=price&amp;nflt=review_score%3D80" target="_blank" rel="noopener" title="Booking, tanio, ocena 8+ na Booking: pt., 10 wrz – pon., 13 wrz, 2 os."><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-3a3 3 0 00-3-3h-7v6"></path><circle cx="7" cy="11" r="2"></circle></svg>Noclegi na Booking</a></div><div class="mini"><button type="button" data-share="brasov-transylwania"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 10.5l7 2.5 2.5 7z"></path><path d="M10 13l11-10"></path></svg>Wyślij znajomym</button><button type="button" data-cmp="brasov-transylwania" aria-pressed="false"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v14H4zM14 5h6v14h-6z"></path></svg>Porównaj</button></div></div>
+</article><article class="card pre" data-id="bled-lublana" tabindex="0" aria-label="Bled i Lublana, 1405 zł za osobę">
+<div class="pic" style="--g1:#1fa7c9;--g2:#0a4a6b"><img src="img/s/bled-lublana.webp" srcset="img/s/bled-lublana.webp 480w, img/t/bled-lublana.webp 800w" sizes="(max-width:700px) 160px, 400px" alt="" width="800" height="500" decoding="async" onload="this.classList.add('ld')" class="">
+<div class="bdg"><span>poza sezonem</span></div>
+<button class="heart" data-fav="bled-lublana" aria-pressed="false" aria-label="Dodaj do ulubionych: Bled i Lublana"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 019-3 5 5 0 019 3c-2 4.6-9 9-9 9z"></path></svg></button>
+</div>
+<div class="cb"><div><div class="ct">🇸🇮 Słowenia</div><h3>Bled i Lublana</h3><div class="tg">Alpejskie jezioro z wyspą i stolica jak z bajki</div></div>
+<div class="facts"><span title="Średnia temperatura w dzień"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>8°C</span><span title="Dni z deszczem w miesiącu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a5 5 0 1110-1 4 4 0 010 8H7a4 4 0 010-7z"></path></svg>7 dni</span><span class="note">lut</span></div>
+<div class="tix"><div class="tr1"><span class="rt">KRK <i>→</i> TRS</span><span class="dt">26.02–01.03</span></div>
+<div class="tr2">Ryanair · bez przesiadek · z Krakowa · 3 noce · <b class="lv">2 dni urlopu</b></div>
+<div class="tsum"><b>1405 zł</b><small>wyjazd za osobę (bez dojazdu)</small></div>
+<div class="brk" title="Nocleg: Hotel Triglav Bled, Trip.com, najtaniej, ocena 4+/5, 1 pokój na 2 os. Jedzenie: Standard, ceny z Numbeo. Dojazd: lotnisko–centrum w obie strony. Źródła wszystkich cen: w szczegółach, zakładka Koszt."><span>lot <b>158 zł</b></span><span>nocleg <b>395 zł</b></span><span>jedzenie <b>852 zł</b></span><span class="miss">dojazd: brak danych</span><small>nocleg: Hotel Triglav Bled, 4,6/5, 264 zł/noc na te daty (Trip.com, cena z wczoraj)</small></div></div>
+<div class="acts"><a class="btn sm c" href="https://www.ryanair.com/pl/pl/trip/flights/select?adults=2&amp;teens=0&amp;children=0&amp;infants=0&amp;dateOut=2027-02-26&amp;dateIn=2027-03-01&amp;isReturn=true&amp;originIata=KRK&amp;destinationIata=TRS" target="_blank" rel="noopener" title="Ten lot w wyszukiwarce Aviasales, z datami i liczbą osób"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-7-6 11-4-4-4 3z"></path></svg>Kup lot</a><a class="btn sm" href="https://www.booking.com/searchresults.pl.html?ss=Bled&amp;checkin=2027-02-26&amp;checkout=2027-03-01&amp;group_adults=2&amp;no_rooms=1&amp;selected_currency=PLN&amp;order=price&amp;nflt=review_score%3D80" target="_blank" rel="noopener" title="Booking, tanio, ocena 8+ na Booking: pt., 26 lut – pon., 1 mar, 2 os."><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-3a3 3 0 00-3-3h-7v6"></path><circle cx="7" cy="11" r="2"></circle></svg>Noclegi na Booking</a></div><div class="mini"><button type="button" data-share="bled-lublana"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 10.5l7 2.5 2.5 7z"></path><path d="M10 13l11-10"></path></svg>Wyślij znajomym</button><button type="button" data-cmp="bled-lublana" aria-pressed="false"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v14H4zM14 5h6v14h-6z"></path></svg>Porównaj</button></div></div>
+</article><article class="card pre" data-id="kutaisi" tabindex="0" aria-label="Kutaisi i kaniony Imeretii, 1501 zł za osobę">
+<div class="pic" style="--g1:#ff6f61;--g2:#7b1e4b"><img src="img/s/kutaisi.webp" srcset="img/s/kutaisi.webp 480w, img/t/kutaisi.webp 800w" sizes="(max-width:700px) 160px, 400px" alt="" width="800" height="500" decoding="async" onload="this.classList.add('ld')" class="">
+<div class="bdg"><span class="pk">dobry termin</span></div>
+<button class="heart" data-fav="kutaisi" aria-pressed="false" aria-label="Dodaj do ulubionych: Kutaisi i kaniony Imeretii"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 019-3 5 5 0 019 3c-2 4.6-9 9-9 9z"></path></svg></button>
+<span class="gemb">+ 1 wypad z lotniska</span></div>
+<div class="cb"><div><div class="ct">🇬🇪 Gruzja</div><h3>Kutaisi i kaniony Imeretii</h3><div class="tg">Jaskinie, kaniony i chaczapuri za grosze</div></div>
+<div class="facts"><span title="Średnia temperatura w dzień"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>20°C</span><span title="Dni z deszczem w miesiącu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a5 5 0 1110-1 4 4 0 010 8H7a4 4 0 010-7z"></path></svg>12 dni</span><span class="note">kwi</span></div>
+<div class="tix"><div class="tr1"><span class="rt">KTW <i>→</i> KUT</span><span class="dt">01.04–04.04</span></div>
+<div class="tr2">Wizz Air i inne · 1 przesiadka · z Katowic · 3 noce · <b class="lv">2 dni urlopu</b></div>
+<div class="tsum"><b>1501 zł</b><small>cały wyjazd za osobę</small></div>
+<div class="brk" title="Nocleg: Hotel Terrace Kutaisi, Booking.com, najtaniej, ocena 4+/5, 1 pokój na 2 os. Jedzenie: Standard, ceny z Numbeo. Dojazd: lotnisko–centrum w obie strony. Źródła wszystkich cen: w szczegółach, zakładka Koszt."><span>lot <b>760 zł</b></span><span>nocleg <b>275 zł</b></span><span>jedzenie <b>451 zł</b></span><span>dojazd <b>16 zł</b></span><small>nocleg: Hotel Terrace Kutaisi, 4,4/5, 183 zł/noc (Booking.com, termin 9 kwi–12 kwi)</small></div></div>
+<div class="acts"><a class="btn sm c" href="https://www.aviasales.com/search/KTW0104KUT04042?marker=823573&amp;currency=pln&amp;locale=pl" target="_blank" rel="noopener" title="Ten lot w wyszukiwarce Aviasales, z datami i liczbą osób"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-7-6 11-4-4-4 3z"></path></svg>Kup lot</a><a class="btn sm" href="https://www.booking.com/searchresults.pl.html?ss=Kutaisi&amp;checkin=2027-04-01&amp;checkout=2027-04-04&amp;group_adults=2&amp;no_rooms=1&amp;selected_currency=PLN&amp;order=price&amp;nflt=review_score%3D80" target="_blank" rel="noopener" title="Booking, tanio, ocena 8+ na Booking: czw., 1 kwi – niedz., 4 kwi, 2 os."><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-3a3 3 0 00-3-3h-7v6"></path><circle cx="7" cy="11" r="2"></circle></svg>Noclegi na Booking</a><small class="aff">link partnerski</small></div><div class="mini"><button type="button" data-share="kutaisi"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 10.5l7 2.5 2.5 7z"></path><path d="M10 13l11-10"></path></svg>Wyślij znajomym</button><button type="button" data-cmp="kutaisi" aria-pressed="false"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v14H4zM14 5h6v14h-6z"></path></svg>Porównaj</button></div></div>
+</article><article class="card pre" data-id="piran" tabindex="0" aria-label="Piran, 1575 zł za osobę">
+<div class="pic" style="--g1:#1fa7c9;--g2:#0a4a6b"><img src="img/s/piran.webp" srcset="img/s/piran.webp 480w, img/t/piran.webp 800w" sizes="(max-width:700px) 160px, 400px" alt="" width="800" height="500" decoding="async" onload="this.classList.add('ld')" class="">
+<div class="bdg"><span>poza sezonem</span></div>
+<button class="heart" data-fav="piran" aria-pressed="false" aria-label="Dodaj do ulubionych: Piran"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 019-3 5 5 0 019 3c-2 4.6-9 9-9 9z"></path></svg></button>
+</div>
+<div class="cb"><div><div class="ct">🇸🇮 Słowenia</div><h3>Piran</h3><div class="tg">Wenecja w miniaturze nad Adriatykiem, 45 min od Triestu</div></div>
+<div class="facts"><span title="Średnia temperatura w dzień"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>11°C</span><span title="Temperatura morza"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 18c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"></path></svg>11°C</span><span title="Dni z deszczem w miesiącu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a5 5 0 1110-1 4 4 0 010 8H7a4 4 0 010-7z"></path></svg>7 dni</span><span class="note">lut</span></div>
+<div class="tix"><div class="tr1"><span class="rt">KRK <i>→</i> TRS</span><span class="dt">26.02–01.03</span></div>
+<div class="tr2">Ryanair · bez przesiadek · z Krakowa · 3 noce · <b class="lv">2 dni urlopu</b></div>
+<div class="tsum"><b>1575 zł</b><small>cały wyjazd za osobę</small></div>
+<div class="brk" title="Nocleg: Vila Piranesi, Booking.com, najtaniej, ocena 4+/5, 1 pokój na 2 os. Jedzenie: Standard, ceny z Numbeo. Dojazd: lotnisko–centrum w obie strony. Źródła wszystkich cen: w szczegółach, zakładka Koszt."><span>lot <b>158 zł</b></span><span>nocleg <b>449 zł</b></span><span>jedzenie <b>852 zł</b></span><span>dojazd <b>116 zł</b></span><small>nocleg: Vila Piranesi, 4,4/5, 299 zł/noc na te daty (Booking.com, cena z wczoraj)</small></div></div>
+<div class="acts"><a class="btn sm c" href="https://www.ryanair.com/pl/pl/trip/flights/select?adults=2&amp;teens=0&amp;children=0&amp;infants=0&amp;dateOut=2027-02-26&amp;dateIn=2027-03-01&amp;isReturn=true&amp;originIata=KRK&amp;destinationIata=TRS" target="_blank" rel="noopener" title="Ten lot w wyszukiwarce Aviasales, z datami i liczbą osób"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-7-6 11-4-4-4 3z"></path></svg>Kup lot</a><a class="btn sm" href="https://www.booking.com/searchresults.pl.html?ss=Piran&amp;checkin=2027-02-26&amp;checkout=2027-03-01&amp;group_adults=2&amp;no_rooms=1&amp;selected_currency=PLN&amp;order=price&amp;nflt=review_score%3D80" target="_blank" rel="noopener" title="Booking, tanio, ocena 8+ na Booking: pt., 26 lut – pon., 1 mar, 2 os."><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-3a3 3 0 00-3-3h-7v6"></path><circle cx="7" cy="11" r="2"></circle></svg>Noclegi na Booking</a></div><div class="mini"><button type="button" data-share="piran"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 10.5l7 2.5 2.5 7z"></path><path d="M10 13l11-10"></path></svg>Wyślij znajomym</button><button type="button" data-cmp="piran" aria-pressed="false"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v14H4zM14 5h6v14h-6z"></path></svg>Porównaj</button></div></div>
+</article><article class="card pre" data-id="sahara" tabindex="0" aria-label="Marrakesz + Sahara, 1601 zł za osobę">
+<div class="pic" style="--g1:#f2a541;--g2:#b5481b"><img src="img/s/sahara.webp" srcset="img/s/sahara.webp 480w, img/t/sahara.webp 800w" sizes="(max-width:700px) 160px, 400px" alt="" width="800" height="500" decoding="async" onload="this.classList.add('ld')" class="">
+<div class="bdg"><span class="pk">dobry termin</span></div>
+<button class="heart" data-fav="sahara" aria-pressed="false" aria-label="Dodaj do ulubionych: Marrakesz + Sahara"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 019-3 5 5 0 019 3c-2 4.6-9 9-9 9z"></path></svg></button>
+</div>
+<div class="cb"><div><div class="ct">🇲🇦 Maroko</div><h3>Marrakesz + Sahara</h3><div class="tg">Marrakesz i noc na pustyni</div></div>
+<div class="facts"><span title="Średnia temperatura w dzień"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>21°C</span><span title="Dni z deszczem w miesiącu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a5 5 0 1110-1 4 4 0 010 8H7a4 4 0 010-7z"></path></svg>2 dni</span><span class="note">sty</span></div>
+<div class="tix"><div class="tr1"><span class="rt">KRK <i>→</i> RAK</span><span class="dt">14.01–17.01</span></div>
+<div class="tr2">Ryanair · z Krakowa · 3 noce · <b class="lv">2 dni urlopu</b></div>
+<div class="tsum"><b>1601 zł</b><small>cały wyjazd za osobę</small></div>
+<div class="brk" title="Nocleg: Delta Hotels by Marriott Marrakech Eden Andalou, Delta Hotels, najtaniej, ocena 4+/5, 1 pokój na 2 os. Jedzenie: Standard, ceny z Numbeo. Dojazd: lotnisko–centrum w obie strony. Źródła wszystkich cen: w szczegółach, zakładka Koszt."><span>lot <b>370 zł</b></span><span>nocleg <b>945 zł</b></span><span>jedzenie <b>262 zł</b></span><span>dojazd <b>24 zł</b></span><small>nocleg: Delta Hotels by Marriott Marrakech Eden Andalou, 4,4/5, 630 zł/noc na te daty (Delta Hotels, cena z dziś)</small></div></div>
+<div class="acts"><a class="btn sm c" href="https://www.ryanair.com/pl/pl/trip/flights/select?adults=2&amp;teens=0&amp;children=0&amp;infants=0&amp;dateOut=2027-01-14&amp;dateIn=2027-01-17&amp;isReturn=true&amp;originIata=KRK&amp;destinationIata=RAK" target="_blank" rel="noopener" title="Ryanair z wpisanymi datami i liczbą osób"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-7-6 11-4-4-4 3z"></path></svg>Kup lot</a><a class="btn sm" href="https://www.booking.com/searchresults.pl.html?ss=Marrakesz&amp;checkin=2027-01-14&amp;checkout=2027-01-17&amp;group_adults=2&amp;no_rooms=1&amp;selected_currency=PLN&amp;order=price&amp;nflt=review_score%3D80" target="_blank" rel="noopener" title="Booking, tanio, ocena 8+ na Booking: czw., 14 sty – niedz., 17 sty, 2 os."><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-3a3 3 0 00-3-3h-7v6"></path><circle cx="7" cy="11" r="2"></circle></svg>Noclegi na Booking</a></div><div class="mini"><button type="button" data-share="sahara"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 10.5l7 2.5 2.5 7z"></path><path d="M10 13l11-10"></path></svg>Wyślij znajomym</button><button type="button" data-cmp="sahara" aria-pressed="false"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v14H4zM14 5h6v14h-6z"></path></svg>Porównaj</button></div></div>
+</article><script>if(localStorage.getItem("odlot2")||location.search)document.getElementById("grid").classList.add("own")</script><!--/pre--><p class="skn">Ładuję ceny lotów i noclegów…</p></div>
 <div class="map" id="map" hidden></div>
 <div id="far"></div>
 </div>
@@ -540,8 +628,9 @@ const GR={europa:["#1fa7c9","#0a4a6b"],afryka:["#f2a541","#b5481b"],"bliski-wsch
 // miesiące do wyboru
 const NOW=new Date(),TODAY=NOW.toISOString().slice(0,10),SOON=new Date(NOW.getTime()+2*864e5).toISOString().slice(0,10);
 const MONTHS=[];{let y=NOW.getFullYear(),m=NOW.getMonth()+1;for(let i=0;i<13;i++){MONTHS.push(`${y}-${String(m).padStart(2,"0")}`);m++;if(m>12){m=1;y++}}}
-const S={d1:"",d2:"",dm:0,std:"",org:"",mon:"",nts:3,ppl:2,sty:"",chip:"",bud:15000,reg:"",wk:0,onlyp:0,sort:"cost",food:"std",far:false,fav:[],favOnly:false,inp:{},plan:"",more:false,cmp:[],view:"l"};
+const S={d1:"",d2:"",dm:0,std:"",org:"",mon:"",nts:3,ppl:2,sty:"",chip:"",bud:15000,reg:"",wk:0,onlyp:0,sort:"cost",food:"std",far:false,fav:[],favOnly:false,inp:{},plan:"",more:false,cmp:[],view:"l",q:""};
 try{Object.assign(S,JSON.parse(localStorage.getItem("odlot2")||"{}"))}catch(e){}
+S.q="";const norm=x=>String(x||"").toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[\u0300-\u036f]/g,""),QN=d=>norm([d.name,d.country,d.city,d.tag,(d.trips||[]).map(t=>t.name).join(" ")].join(" "));
 const SK2=["org","mon","dm","d1","d2","wk","nn","tol","n1","n2","ppl","std"];try{const p=new URLSearchParams(location.search);for(const [k,v] of p){if(!SK2.includes(k))continue;const o=S[k];S[k]=Array.isArray(o)?v.split(",").filter(Boolean):/^-?\d+(\.\d+)?$/.test(v)?+v:v}if(p.has("ppl"))S.view="l"}catch(e){}
 // noce: środek + elastyczność (dokładnie, ±1, ±2) albo zakres od–do; S.nts = górna granica (dla starego kodu)
 if(S.nn==null){if(S.nts>=10){S.nn=12;S.tol="r";S.n1=10;S.n2=14}else{S.nn=S.nts||3;S.tol=0}}if(S.n1==null){S.n1=2;S.n2=7}
@@ -633,7 +722,7 @@ function trip(d,f){const c=d.cost||{},i=S.inp[d.id]||{},N=f&&f.n?f.n:S.nn,rooms=
 const brk=t=>[["lot",t.fl],...(t.f&&ABR[t.f.from]?[["dojazd do "+(ORGN[t.f.from]||ABR[t.f.from]),t.gr]]:[]),["nocleg",t.st],["jedzenie",t.food],["dojazd",t.tr]].map(p=>p[1]!=null?`<span>${p[0]} <b>${zl(p[1])}</b></span>`:p[0]=="jedzenie"&&t.ex?"":`<span class="miss">${p[0]=="dojazd"&&t.arr?`dojazd z lotniska ${esc(cname(t.arr))}`:p[0]}: brak danych</span>`).join("");
 function list(){
  const ch=CHIPS.find(c=>c[0]==S.chip);
- return D.filter(d=>S.favOnly?S.fav.includes(d.id):(!S.sty||(d.styles[S.sty]||0)>=3)&&(!ch||ch[2](d))&&(!S.reg||d.region==S.reg))
+ return D.filter(d=>S.q?QN(d).includes(norm(S.q)):S.favOnly?S.fav.includes(d.id):(!S.sty||(d.styles[S.sty]||0)>=3)&&(!ch||ch[2](d))&&(!S.reg||d.region==S.reg))
   .map(d=>{const f=bestFlight(d);return {d,f,t:trip(d,f)}}).filter(x=>(!S.onlyp||x.f)&&(S.bud>=15000||S.favOnly||(x.f&&x.t.total<=S.bud)))
   .sort((a,b)=>{if(S.sort=="lv"){const x=a.f?a.f.lv:99,y=b.f?b.f.lv:99;return x-y||(a.f?a.f.price:1e9)-(b.f?b.f.price:1e9)}if(S.sort=="cost")return (a.t.known?a.t.total+(a.t.full?0:5e5):1e9)-(b.t.known?b.t.total+(b.t.full?0:5e5):1e9);if(S.sort=="fl")return (a.f?a.f.price:1e9)-(b.f?b.f.price:1e9);const ca=cl(a.d)||[0,0,99],cb=cl(b.d)||[0,0,99];
    return S.sort=="air"?cb[0]-ca[0]:S.sort=="wat"?(cb[1]??-99)-(ca[1]??-99):ca[2]-cb[2]});
@@ -669,9 +758,9 @@ ${acts(d,f)}${mini(d)}</div>
 </article>`}
 let LIM=12;
 function render(){IMN=0;
- const L=list(),far=L.filter(x=>x.d.minDays>S.nts+1),show=S.far||S.favOnly?L:L.filter(x=>x.d.minDays<=S.nts+1);XS=new Map(L.map(x=>[x.d.id,x]));SHOW=show;
+ const L=list(),far=L.filter(x=>x.d.minDays>S.nts+1),show=S.far||S.favOnly||S.q?L:L.filter(x=>x.d.minDays<=S.nts+1);XS=new Map(L.map(x=>[x.d.id,x]));SHOW=show;
  const st=STY[S.sty],ch=CHIPS.find(c=>c[0]==S.chip);
- $("#rt").textContent=S.favOnly?"Wasze ulubione":[st?st[0]:"",ch?ch[1]:""].filter(Boolean).join(" · ")||"Najlepsze kierunki";
+ $("#rt").textContent=S.q?`Szukasz: ${S.q}`:S.favOnly?"Wasze ulubione":[st?st[0]:"",ch?ch[1]:""].filter(Boolean).join(" · ")||"Najlepsze kierunki";
  RC=show.length;$("#rs").textContent=`${show.length} ${pf(show.length,"kierunek","kierunki","kierunków")} · ${whenT("najlepszy sezon, najtańszy lot")}${S.wk?" · "+wkT():""} · ${ntT()} · ${S.ppl} os. · ${S.org?"z: "+orgT():"z dowolnego lotniska w Polsce"}`;
  const late=!S.dm&&S.mon&&MSEL().every(m=>m>LASTM);
  $("#grid").removeAttribute("aria-busy");$("#grid").innerHTML=(late?`<div class="empty" style="grid-column:1/-1">Ryanair sprzedaje bilety na razie do ${(MG[+LASTM.slice(5)-1]||MN[+LASTM.slice(5)-1])+" "+LASTM.slice(0,4)}, więc na ${monT()} nie ma jeszcze cen lotów. Klimat, plany i atrakcje są poniżej. Ustaw alert cenowy w Google Flights (link w oknie kierunku), żeby nie przegapić startu sprzedaży.</div>`:"")+(show.slice(0,LIM).map(card).join("")+(show.length>LIM?`<div class="more" style="grid-column:1/-1;text-align:center"><button class="btn l" id="morec">Pokaż więcej kierunków (${show.length-LIM})</button></div>`:"")||`<div class="empty">${S.favOnly?"Nie masz jeszcze ulubionych. Kliknij serce na zdjęciu.":"Nic tu nie pasuje. Zmień styl, filtr albo termin."}</div>`);
@@ -768,7 +857,7 @@ const toPLN=a=>a.price==null?null:FX[a.currency]?a.price*FX[a.currency]:null;
 const dlg=$("#dlg");let cur=null,tab="ov";
 const tabsOf=d=>d.trips?[...TABS.slice(0,2),["wyp","Wypady z lotniska"],...TABS.slice(2)]:TABS;
 const TABS=[["ov","Kiedy jechać"],["plan","Plan dnia"],["loty","Loty"],["nocleg","Noclegi"],["atr","Atrakcje"],["koszt","Koszt"],["przed","Przed wyjazdem"],["biuro","Biura podróży"]];
-function openD(id){const d=D.find(x=>x.id==id);if(!d)return;cur=d;tab="ov";drawD();if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+function openD(id){const d=D.find(x=>x.id==id);if(!d)return;cur=d;tab="ov";CALM=null;drawD();if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 const inp=d=>S.inp[d.id]||(S.inp[d.id]={stay:"",extra:"",fl:"",at:[]});
 function cost(d){return trip(d,bestFlight(d))}
 let FT=false;function drawD(){FT=!!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#dlg [data-t]"));const d=cur,y=dlg.scrollTop,fav=S.fav.includes(d.id),k=cost(d);
@@ -807,7 +896,7 @@ ${t.attractions&&t.attractions.length?`<ul class="ta">${t.attractions.map(a=>{co
 <ol class="plan">${(d.plans[p]||[]).map(([a,b])=>`<li><span>${esc(a)}</span><div>${esc(b)}</div></li>`).join("")}</ol>
 <p class="note">Atrakcje z cenami do zaznaczenia są w zakładce Atrakcje.</p>`}
  if(tab=="loty"){const r=fares(dc(d)).filter(f=>nOk(f.n)).sort((a,b)=>a.price-b.price).slice(0,12);
-  return `<h3 style="margin-top:4px">Szukaj na żywo</h3><p class="note">${dt}, ${S.ppl} os. Daty i liczba osób są już wpisane.</p>${links(l.flights)}${histH(d)}
+  return `<h3 style="margin-top:4px">Szukaj na żywo</h3><p class="note">${dt}, ${S.ppl} os. Daty i liczba osób są już wpisane.</p>${links(l.flights)}${calH(d)}${histH(d)}
 ${r.length?`<h3>Najtańsze terminy, wszystkie linie</h3>${r.map(f=>`<a class="it" style="text-decoration:none" href="${esc(flink(f))}" target="_blank" rel="noopener"><div><b>${esc(f.al)}${f.tr?" i inne":""}: ${zO(f.from)} do ${esc(cname(f.ap&&f.ap.length==3&&AP[f.ap]?f.ap:f.to))}</b><small>${fmtD(f.out)} → ${fmtD(f.back)} · ${f.n} ${nn(f.n)} · ${lvT(f.lv)}${f.src=="tp"?` · ${f.tr?f.tr+" przes.":"bez przesiadek"} · ${seenT(f)}`:""}</small></div><div class="pr">${zl(f.price)}<small> / os.</small></div></a>`).join("")}<p class="src">Ceny Ryanaira sprawdzamy codziennie (${esc(RY.at)}). Ceny innych linii pochodzą z wyszukiwań w Aviasales z ostatnich dni, więc przy każdej podajemy, z kiedy pochodzą. Ceny w obie strony za osobę, zwykle z małym bagażem podręcznym.</p>`:`<p>Na ten termin nie mamy ceny lotu z wybranego lotniska. Zmień miesiąc, lotnisko albo długość wyjazdu, albo sprawdź wyszukiwarki powyżej.</p>`}
 ${d.offers.length?`<h3>Oferty znalezione w sieci</h3>${d.offers.map(f=>`<div class="it"><div><b>${esc(f.airline)} ${zO(f.from)}</b><small>${esc(f.dates)}${f.note?" · "+esc(f.note):""}</small>${ext(f.src)?`<small><a href="${esc(f.src)}" target="_blank" rel="noopener">źródło, sprawdzone ${esc(f.seen)}</a></small>`:""}</div><div class="pr">${zl(f.price)}<small> / os.</small></div></div>`).join("")}<p class="src">Te ceny pochodzą z portali z okazjami i mogą być już nieaktualne. Sprawdź je przyciskami powyżej.</p>`:""}`}
  if(tab=="nocleg"){const i=inp(d),f=bestFlight(d),ho=hotM(d,f),m=ho?d.hot.m[ho.ym]||d.hot.m[Object.keys(d.hot.m)[0]]:null,r=ho&&f&&f.out&&d.hx&&m===d.hot.m[ho.ym]?d.hx[iso(f.out)+"_"+f.n]:null,ex=k=>r&&r[HXI[k]]!=null?[r[HXI[k]],OTA[r[HXI[k]+1]]]:null;
@@ -955,6 +1044,18 @@ document.addEventListener("click",e=>{const s=e.target.closest("[data-share]");i
 // aplikacja na telefon (działa na stronie publicznej, nie w podglądzie)
 if("serviceWorker" in navigator&&location.protocol=="https:"&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{});
 
+
+let CALM=null;
+function calH(d){const L=fares(dc(d),{anyMonth:!S.dm}).filter(f=>nOk(f.n));if(!L.length)return"";const by={};for(const f of L){const k=iso(f.out);if(!by[k]||f.price<by[k].price)by[k]=f}
+ const ms=[...new Set(Object.keys(by).map(k=>k.slice(0,7)))].sort(),b=bestFlight(d),bm=b&&b.out?iso(b.out).slice(0,7):null,m=CALM&&ms.includes(CALM)?CALM:ms.includes(bm)?bm:ms[0];
+ const ps=Object.values(by).filter(f=>f.ym==m).map(f=>f.price).sort((a,b)=>a-b),q=ps[Math.floor((ps.length-1)*.25)]??0;
+ const [y,mo]=m.split("-").map(Number),days=new Date(Date.UTC(y,mo,0)).getUTCDate(),pad=(new Date(Date.UTC(y,mo-1,1)).getUTCDay()+6)%7;
+ let c="";for(let i=0;i<pad;i++)c+="<span></span>";
+ for(let dd=1;dd<=days;dd++){const k=`${m}-${String(dd).padStart(2,"0")}`,f=by[k];c+=f?`<a href="${esc(flink(f))}" target="_blank" rel="noopener"${f.price<=q?' class="lo"':""} title="${fD(k)}: ${zl(f.price)}, ${f.n} ${nn(f.n)}, ${zO(f.from)}, ${esc(f.al)}"><b>${dd}</b><small>${Math.round(f.price)}</small></a>`:`<span class="no"><b>${dd}</b></span>`}
+ queueMicrotask(()=>{const pb=dlg.querySelector(".calm [aria-pressed=true]");if(pb)pb.parentNode.scrollLeft=pb.offsetLeft-pb.parentNode.offsetLeft-pb.parentNode.clientWidth/2+pb.clientWidth/2});
+ return `<div class="cal"><h3>Kalendarz cen</h3><div class="calm" role="group" aria-label="Miesiąc">${ms.map(x=>`<button type="button" data-calm="${x}" aria-pressed="${x==m}">${MS[+x.slice(5)-1]} ${x.slice(0,4)}</button>`).join("")}</div><div class="calg"><i>pn</i><i>wt</i><i>śr</i><i>cz</i><i>pt</i><i>sb</i><i>nd</i>${c}</div><p class="note">Najtańszy lot w obie strony za osobę, w zł, z wylotem danego dnia: ${ntT()}, ${S.org?"z: "+orgT():"z dowolnego lotniska"}. Wyróżnione: najtańsza ćwiartka miesiąca. Kliknij dzień, żeby kupić.</p></div>`}
+dlg.addEventListener("click",e=>{const b=e.target.closest("[data-calm]");if(b){CALM=b.dataset.calm;const y=dlg.scrollTop;drawD();dlg.scrollTop=y}});
+let QT=0;$("#q").addEventListener("input",e=>{clearTimeout(QT);QT=setTimeout(()=>{S.q=e.target.value.trim();LIM=12;render()},160)});
 renderTips();up();
 const h0=location.hash.slice(1);if(D.some(d=>d.id==h0))openD(h0);
 }
