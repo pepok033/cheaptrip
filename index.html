@@ -489,6 +489,7 @@ td:last-child{padding-right:4px}
 .chd[open] summary::after{transform:rotate(-135deg);margin-top:4px}
 .chd.on{border-color:var(--sel)}.chd.on summary b{color:var(--coralink)}
 .chd .chipr{margin:0;padding:0 12px 14px}
+.live #tpwl-search,.live #tpwl-tickets{margin-top:14px}
 </style>
 </head>
 <body>
@@ -496,7 +497,7 @@ td:last-child{padding-right:4px}
 <header class="hero band" id="top">
 <div class="in" style="width:100%">
 <nav><a class="logo" href="#top" aria-label="Cheap Trip, początek strony"><span class="lgA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><i></i>CHEAP TRIP</span></a>
-<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><a class="favb" href="#kiedy" style="text-decoration:none">Kiedy rezerwować</a><button class="favb" id="favb" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a5 5 0 019-3 5 5 0 019 3c-2 4.6-9 9-9 9z"/></svg><span id="favn">Ulubione</span></button></div></nav>
+<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><a class="favb" href="#live" style="text-decoration:none">Szukaj na żywo</a><a class="favb" href="#kiedy" style="text-decoration:none">Kiedy rezerwować</a><button class="favb" id="favb" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a5 5 0 019-3 5 5 0 019 3c-2 4.6-9 9-9 9z"/></svg><span id="favn">Ulubione</span></button></div></nav>
 <div class="hl"><h1>Pakuj się.</h1><p>Kierunek, lot, nocleg i plan na miejscu już tu są. Zostało wybrać, czy przygoda, czy leżak.</p><span class="fresh"><i></i><span id="fresh">Ceny lotów sprawdzone dziś</span></span></div>
 <form class="search" id="search" onsubmit="return false" aria-label="Twój wyjazd">
 <div class="fld msf"><span class="lb" id="orgl">Skąd</span><button type="button" class="msel" id="orgb" aria-haspopup="true" aria-expanded="false" aria-labelledby="orgl orgb">Dowolne w Polsce</button>
@@ -610,6 +611,11 @@ td:last-child{padding-right:4px}
 <div id="far"></div>
 </div>
 </main>
+<section class="live band" id="live" aria-labelledby="lh"><div class="in">
+<h2 id="lh">Szukaj na żywo we wszystkich liniach</h2><p class="sub">Ryanair, Wizz Air, LOT i inne: aktualne ceny prosto od linii i biur, na dowolne daty i trasy. Wyszukiwarka działa dzięki Aviasales (Travelpayouts).</p>
+<div id="tpwl-search"></div><div id="tpwl-tickets"></div>
+<p class="note" id="lvn">Wczytywanie wyszukiwarki…</p>
+</div></section>
 <section class="exp band" aria-labelledby="xh"><div class="in">
 <h2 id="xh">Wszystkie tanie loty</h2><p class="sub" id="xs"></p>
 <div class="xl" id="xl"></div>
@@ -1152,6 +1158,11 @@ let QT=0;$("#q").addEventListener("input",e=>{clearTimeout(QT);QT=setTimeout(()=
 dlg.addEventListener("change",e=>{if(e.target.matches("[data-eat]")){S.eat=e.target.checked;save();const y=dlg.scrollTop;render();drawD();dlg.scrollTop=y;const c=$("#eat");if(c)c.checked=S.eat}});
 onx("#eat","change",e=>{S.eat=e.target.checked;save();render();pulse()});
 renderTips();up();
+// wyszukiwarka na żywo (Travelpayouts White Label, wl_id 26003): tylko na cheaptrip.pl, ładowana po starcie strony
+(()=>{const box=$("#live");if(!/cheaptrip\.pl$/.test(location.hostname)){box.hidden=true;document.querySelectorAll('a[href="#live"]').forEach(a=>a.hidden=true);return}
+ let done=false;const go=()=>{if(done)return;done=true;const sc=document.createElement("script");sc.async=1;sc.type="module";sc.src="https://tpscr.com/wl_web/main.js?wl_id=26003";sc.onload=()=>setTimeout(()=>{const n=$("#lvn");if(n)n.hidden=true},1500);sc.onerror=()=>{$("#lvn").textContent="Nie udało się wczytać wyszukiwarki. Odśwież stronę."};document.head.appendChild(sc)};
+ if(/[?&#](flightSearch|origin_iata|destination_iata|search)/.test(location.href)||location.hash=="#live")go();else if(window.requestIdleCallback)requestIdleCallback(go,{timeout:5000});else setTimeout(go,3000);
+ document.querySelectorAll('a[href="#live"]').forEach(a=>a.addEventListener("click",go))})();
 {const go=()=>{const sc=document.createElement("script");sc.src="times.js";sc.onload=()=>{RTP={};render();if(typeof cur!="undefined"&&cur&&dlg.open)drawD()};document.head.append(sc)};("requestIdleCallback" in window)?requestIdleCallback(go,{timeout:2500}):setTimeout(go,1200)}
 const h0=location.hash.slice(1);if(D.some(d=>d.id==h0))openD(h0);
 }
