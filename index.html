@@ -471,6 +471,9 @@ h1,h2,h3,.logo,.mood b,.styles b,.pic .ph,footer b{letter-spacing:-.01em}
 .seg.fdl{display:flex;flex-wrap:wrap}.seg.fdl button{white-space:nowrap;flex:1 1 auto}
 
 .lgA{display:inline-flex;align-items:center;gap:9px;background:#9b1230;color:#fff;font:800 22px/1 var(--fd);letter-spacing:.07em;padding:9px 16px 9px 13px;border-radius:6px;-webkit-mask:radial-gradient(circle 6px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 6px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}.lgA svg{width:17px;height:17px;fill:#fff;flex:none}.lgA i{display:block;width:0;height:18px;border-left:2px dashed rgba(255,255,255,.6)}@media(max-width:520px){.lgA{font-size:19px;padding:8px 13px 8px 11px;gap:7px}}
+
+.fvl{padding:0 18px 18px;display:grid;gap:12px}.fvi{display:flex;gap:12px;border:1px solid var(--line,#0002);border-radius:12px;padding:10px;align-items:flex-start}.fvi img{width:92px;height:92px;object-fit:cover;border-radius:8px;flex:none}.fvt{flex:1;min-width:0}.fvt small{color:var(--mute);font-size:12.5px}.fvt b{display:block;font:800 22px/1.1 var(--fd)}.fvt p{margin:6px 0 0;font-size:14px}.fvt p.note{padding:0;margin-top:3px;font-size:13px}.fvb{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}@media(max-width:520px){.fvi img{width:68px;height:68px}}
+#favd{margin:auto}
 </style>
 </head>
 <body>
@@ -705,12 +708,16 @@ function ground(a){if(!ABR[a])return null;const sel=(S.org||"").split(",").filte
  for(const k of pl){const g=(GRD[a]||{})[k]||(GRD[a]||{})[{WMI:"WAW"}[k]];if(!g||g.price==null)continue;const v=grOne(g);if(v!=null&&(!best||v<best.one))best={one:v,rt:v*2,pl:k,...g}}
  return best}
 let GCM={},GCK="";const gcost=f=>{if(!ABR[f.from])return 0;if(GCK!=S.org+FX.date){GCM={};GCK=S.org+FX.date}if(!(f.from in GCM))GCM[f.from]=(ground(f.from)||{rt:null}).rt;return GCM[f.from]};
-function fares(codes,opt={}){const o=orgs(),L=[],SEEN={};
- for(const [c,f] of [...(codes||[]).flatMap(c=>[...(FL[c]||[]),...ryGen(c)].map(f=>[c,f])),...mixGen(codes||[]).map(f=>[f.to,f])]){const from=f.fr;if(o&&!o.includes(from)&&!(from=="WAW"&&o.includes("WMI")&&f.src=="tp"))continue;const out=dOf(f.off);const oi=iso(out);if(oi<SOON)continue;const ym=oi.slice(0,7);
-  if(!opt.anyMonth){if(S.dm&&S.d1){if(oi<S.d1||oi>(S.d2||S.d1))continue}else if(S.mon&&!S.mon.includes(ym))continue}const back0=dOf(f.off+f.n);let lv=null;if(S.wk==1){lv=leave(out,back0);if(lv[1]<2)continue}else if(S.wk==2){const bd=back0.getUTCDay();if(![4,5,6].includes(out.getUTCDay())||![0,1].includes(bd)||f.n>4)continue}
-  const back=dOf(f.off+f.n);const gc=gcost({from});const it={gc,ep:gc==null?null:f.p+gc,lv:(lv||leave(out,back))[0],to:c,from,bk:f.bk||from,po:f.po,pi:f.pi,l1:f.l1,l2:f.l2,out,back,n:f.n,price:f.p,ym,src:f.src,al:f.al,alc:f.alc,tr:f.tr,seen:f.seen,ap:f.ap};const k=from+(f.bk||from)+oi+f.n+city(c)+f.al;const j=SEEN[k];
-  if(j!==undefined){const x=L[j];if(it.price<x.price||(it.price==x.price&&it.src=="ry"))L[j]=it;continue}SEEN[k]=L.length;L.push(it)}
- return L}
+// szybkie: daty jako napisy liczone raz na dzień, filtr nocy na początku, wynik zapamiętany dla tych samych ustawień
+const ISO=[];const isoO=o=>ISO[o]||(ISO[o]=iso(dOf(o)));let FC={},FK="";
+function fares(codes,opt={}){const K=[S.org,S.mon,S.dm,S.d1,S.d2,S.wk,S.tol,S.nn,S.n1,S.n2,FX.date].join("|");if(K!=FK){FC={};FK=K}const ck=(codes||[]).join()+(opt.anyMonth?"*":"");if(FC[ck])return FC[ck];
+ const o=orgs(),L=[],SEEN={},[na,nb]=NR(),dmode=!opt.anyMonth&&S.dm&&S.d1,d2=S.d2||S.d1,mon=!opt.anyMonth&&!dmode&&S.mon?S.mon:"";
+ for(const [c,f] of [...(codes||[]).flatMap(c=>[...(FL[c]||[]),...ryGen(c)].map(f=>[c,f])),...mixGen(codes||[]).map(f=>[f.to,f])]){if(f.n<na||f.n>nb)continue;const from=f.fr;if(o&&!o.includes(from)&&!(from=="WAW"&&o.includes("WMI")&&f.src=="tp"))continue;const oi=isoO(f.off);if(oi<SOON)continue;const ym=oi.slice(0,7);
+  if(dmode){if(oi<S.d1||oi>d2)continue}else if(mon&&!mon.includes(ym))continue;const out=dOf(f.off),back0=dOf(f.off+f.n);let lv=null;if(S.wk==1){lv=leave(out,back0);if(lv[1]<2)continue}else if(S.wk==2){const bd=back0.getUTCDay();if(![4,5,6].includes(out.getUTCDay())||![0,1].includes(bd)||f.n>4)continue}
+  const k=from+(f.bk||from)+oi+f.n+city(c)+f.al;const j=SEEN[k];if(j!==undefined){const x=L[j];if(!(f.p<x.price||(f.p==x.price&&f.src=="ry")))continue}
+  const back=back0;const gc=gcost({from});const it={gc,ep:gc==null?null:f.p+gc,lv:(lv||leave(out,back))[0],to:c,from,bk:f.bk||from,po:f.po,pi:f.pi,l1:f.l1,l2:f.l2,out,back,n:f.n,price:f.p,ym,src:f.src,al:f.al,alc:f.alc,tr:f.tr,seen:f.seen,ap:f.ap};
+  if(j!==undefined){L[j]=it;continue}SEEN[k]=L.length;L.push(it)}
+ return FC[ck]=L}
 const nOk=n=>{const [a,b]=NR();return n>=a&&n<=b};
 const min=L=>L.reduce((a,b)=>(b.ep??b.price)<(a.ep??a.price)?b:a);
 const minLv=L=>L.reduce((a,b)=>b.lv<a.lv||(b.lv==a.lv&&b.price<a.price)?b:a);
@@ -869,7 +876,7 @@ on("#pm","click",()=>S.ppl=Math.max(1,S.ppl-1));on("#pp","click",()=>S.ppl=Math.
 on("#bud","input",e=>S.bud=+e.target.value);on("#reg","change",e=>S.reg=e.target.value);on("#std","change",e=>S.std=e.target.value);on("#food","change",e=>S.food=e.target.value);on("#onlyp","change",e=>S.onlyp=+e.target.value);on("#sort","change",e=>S.sort=e.target.value);
 on("#styles","click",e=>{const b=e.target.closest("button");if(!b)return false;S.sty=S.sty==b.dataset.s?"":b.dataset.s;S.favOnly=false});
 on("#chips","click",e=>{const b=e.target.closest("button");if(!b)return false;S.chip=S.chip==b.dataset.c?"":b.dataset.c;if(S.chip=="far"&&NR()[1]<7){S.prevN=[S.nn,S.tol,S.n1,S.n2];S.tol="r";S.n1=7;S.n2=14}else if(S.chip!="far"&&S.prevN){[S.nn,S.tol,S.n1,S.n2]=S.prevN;S.prevN=null};S.favOnly=false});
-on("#favb","click",()=>{S.favOnly=!S.favOnly;$("#res").scrollIntoView()});
+$("#favb").addEventListener("click",()=>favOpen());S.favOnly=false;
 on("#xm","click",()=>{S.more=!S.more});
 const smooth=()=>matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
 $("#go").addEventListener("click",e=>{const b=e.currentTarget;b.classList.add("busy");b.disabled=true;setTimeout(()=>{render();b.classList.remove("busy");b.disabled=false;$("#grid").scrollIntoView({behavior:smooth(),block:"start"});pulse()},450)});
@@ -1035,6 +1042,20 @@ async function share(id){const d=D.find(x=>x.id==id);if(!d)return;const url=shar
 function cmpBar(){let b=$("#cmpb");if(!b){b=document.createElement("div");b.id="cmpb";b.className="cmpb";b.setAttribute("role","region");b.setAttribute("aria-label","Porównanie");document.body.append(b)}
  const L=S.cmp.map(id=>D.find(d=>d.id==id)).filter(Boolean);b.hidden=!L.length;
  b.innerHTML=L.length?`<span>Porównujesz: <b>${L.map(d=>esc(d.name)).join(", ")}</b></span><button class="btn sm" id="cmpgo"${L.length<2?" disabled":""}>${L.length<2?"Dodaj jeszcze 1":"Porównaj"}</button><button class="btn sm l" id="cmpx" aria-label="Wyczyść porównanie">${ic("x","")}</button>`:""}
+// Ulubione: osobna lista zapisanych kierunków, niezależna od wyszukiwania
+function favOpen(){let c=$("#favd");if(!c){c=document.createElement("dialog");c.id="favd";c.className="cmpd";c.setAttribute("aria-label","Ulubione");document.body.append(c);
+  c.addEventListener("click",e=>{if(e.target==c||e.target.closest("#favc")){c.close();return}const o=e.target.closest("[data-open]");if(o){c.close();PUSHED=true;location.hash=o.dataset.open;return}
+   const r=e.target.closest("[data-unfav]");if(r){S.fav=S.fav.filter(x=>x!=r.dataset.unfav);save();render();favDraw()}})}
+ favDraw();if(!c.open)c.showModal()}
+function favDraw(){const c=$("#favd");if(!c)return;const L=S.fav.map(id=>D.find(d=>d.id==id)).filter(Boolean);
+ const row=d=>{const f=bestFlight(d),Y=fares(dc(d),{anyMonth:true}).filter(x=>x.gc!==null),y=Y.length?min(Y):null,dt=x=>`${fmtD(x.out)} – ${fmtD(x.back)}`;
+  return `<div class="fvi"><img src="img/s/${d.id}.webp" alt="" loading="lazy"><div class="fvt"><small>${esc(d.country)}</small><b>${esc(d.name)}</b>
+  <p>${f?`Na Twój termin: <strong>${zl(f.ep??f.price)}</strong> lot w obie strony, ${dt(f)}`:`Na Twój termin brak lotu w bazie`}</p>
+  ${y?(f&&(y.ep??y.price)>=(f.ep??f.price)?`<p class="note">To najtańszy termin w całym roku.</p>`:`<p class="note">Najtaniej w ciągu roku: ${zl(y.ep??y.price)}, ${dt(y)} ${zO(y.from)}</p>`):""}
+  <div class="fvb"><button type="button" class="btn sm c" data-open="${d.id}">Szczegóły i koszt</button><button type="button" class="btn sm" data-unfav="${d.id}">Usuń</button></div></div></div>`};
+ c.innerHTML=`<div class="cmph"><h2>Ulubione</h2><button class="x" id="favc" aria-label="Zamknij">${ic("x","")}</button></div>
+ <p class="note">Twoje zapisane kierunki. Ceny za osobę, ${esc(ntT())}, lotniska: ${S.org?esc(orgT()):"dowolne w Polsce"}. Lista zostaje w tej przeglądarce.</p>
+ <div class="fvl">${L.length?L.map(row).join(""):`<p class="note">Nic tu jeszcze nie ma. Kliknij serduszko na karcie kierunku, a pojawi się w tym miejscu.</p>`}</div>`}
 function cmpOpen(){let c=$("#cmpd");if(!c){c=document.createElement("dialog");c.id="cmpd";c.className="cmpd";c.setAttribute("aria-label","Porównanie wyjazdów");document.body.append(c);c.addEventListener("click",e=>{if(e.target==c||e.target.closest("#cmpc"))c.close();const o=e.target.closest("[data-open]");if(o){c.close();PUSHED=true;location.hash=o.dataset.open}})}
  const L=S.cmp.map(id=>{const d=D.find(x=>x.id==id);if(!d)return null;const x=XS.get(id)||{d,f:bestFlight(d)};const f=x.f,t=f?(x.t||trip(d,f)):null;return {d,f,t,c:cl(d),m:climM(d)}}).filter(Boolean);
  const tot=L.filter(x=>x.t).map(x=>x.t.total),mn=tot.length?Math.min(...tot):null;
