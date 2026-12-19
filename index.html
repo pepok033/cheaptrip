@@ -508,6 +508,8 @@ td:last-child{padding-right:4px}
 #pm:disabled,#pp:disabled,#nm:disabled,#np:disabled{opacity:.35;cursor:default}
 
 .hero{z-index:4}
+.fvs{padding:0 18px 14px}.fvs .btn{display:inline-flex;align-items:center;gap:8px}.fvs svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2}
+.fvb .btn svg{width:15px;height:15px;margin-right:4px;vertical-align:-2px}
 /* Animacje przy przewijaniu. Działają tylko z klasą .mo-on na <html> (ustawia ją skrypt w <head>, gdy system nie prosi o ograniczenie ruchu). */
 @media (prefers-reduced-motion:no-preference){
 /* Wejście: nagłówek wyłania się słowo po słowie, potem opis i wyszukiwarka */
@@ -1208,7 +1210,7 @@ onx("#grid","click",e=>{if(!e.target.closest("#rstf"))return;Object.assign(S,{st
 const SITE="https://cheaptrip.pl/";
 function mini(d){const c=S.cmp.includes(d.id);return `<div class="mini"><button type="button" data-share="${d.id}">${ic("send","")}Wyślij znajomym</button><button type="button" data-cmp="${d.id}" aria-pressed="${c}">${ic("cmp","")}${c?"W porównaniu":"Porównaj"}</button></div>`}
 const shareURL=id=>{const p=new URLSearchParams();for(const k of SK2){const v=S[k];if(v===undefined||v===null||v===""||(Array.isArray(v)&&!v.length))continue;p.set(k,Array.isArray(v)?v.join(","):String(v))}const q=p.toString();return SITE+(q?"?"+q:"")+(id?"#"+id:"")};
-const shareTxt=d=>{const x=XS.get(d.id),f=x&&x.f,t=f&&(x.t||trip(d,f));let s=`${d.name} (${d.country.split(" (")[0]})`;if(f&&t)s+=`: ${zl(t.total)} za osobę${t.full?(S.eat?" za cały wyjazd (lot, nocleg, jedzenie, dojazd)":" za lot, nocleg i dojazd"):" za lot w 2 strony"}${t.full&&!S.eat&&t.food!=null?`, jedzenie ok. ${zl(t.food)} na osobę`:""}, ${sdt(f.out)}–${sdt(f.back)}, ${zO(f.from)}`;return s+"."};
+const shareTxt=d=>{const x=XS.get(d.id)||{f:bestFlight(d)},f=x&&x.f,t=f&&(x.t||trip(d,f));let s=`${d.name} (${d.country.split(" (")[0]})`;if(f&&t)s+=`: ${zl(t.total)} za osobę${t.full?(S.eat?" za cały wyjazd (lot, nocleg, jedzenie, dojazd)":" za lot, nocleg i dojazd"):" za lot w 2 strony"}${t.full&&!S.eat&&t.food!=null?`, jedzenie ok. ${zl(t.food)} na osobę`:""}, ${sdt(f.out)}–${sdt(f.back)}, ${zO(f.from)}`;return s+"."};
 async function share(id){const d=D.find(x=>x.id==id);if(!d)return;const url=shareURL(id),text=shareTxt(d);
  try{if(navigator.share){await navigator.share({title:"Cheap Trip: "+d.name,text,url});return}}catch(e){if(e&&e.name=="AbortError")return}
  try{await navigator.clipboard.writeText(text+" "+url);pulse("Link skopiowany, wklej go znajomym");return}catch(e){}
@@ -1220,16 +1222,27 @@ function cmpBar(){let b=$("#cmpb");if(!b){b=document.createElement("div");b.id="
 // Ulubione: osobna lista zapisanych kierunków, niezależna od wyszukiwania
 function favOpen(){let c=$("#favd");if(!c){c=document.createElement("dialog");c.id="favd";c.className="cmpd";c.setAttribute("aria-label","Ulubione");document.body.append(c);
   c.addEventListener("click",e=>{if(e.target==c||e.target.closest("#favc")){c.close();return}const o=e.target.closest("[data-open]");if(o){c.close();PUSHED=true;location.hash=o.dataset.open;return}
-   const r=e.target.closest("[data-unfav]");if(r){S.fav=S.fav.filter(x=>x!=r.dataset.unfav);save();render();favDraw()}})}
+   const r=e.target.closest("[data-unfav]");if(r){S.fav=S.fav.filter(x=>x!=r.dataset.unfav);save();render();favDraw()}
+   if(e.target.closest("#favsh"))shareFav();
+   if(e.target.closest("#favadd")){const n=FLST.filter(id=>!S.fav.includes(id)).length;S.fav=[...new Set([...S.fav,...FLST])];FLST=null;save();render();favDraw();pulse(n?`Dodano ${n} ${pf(n,"kierunek","kierunki","kierunków")} do Twoich ulubionych`:"Masz już te kierunki w ulubionych")}})
+  c.addEventListener("close",()=>{if(FLST){FLST=null;history.replaceState(null,"",location.pathname+location.search.replace(/[?&]lst=[^&#]*/,"").replace(/^&/,"?")+location.hash)}})}
  favDraw();if(!c.open)c.showModal()}
-function favDraw(){const c=$("#favd");if(!c)return;const L=S.fav.map(id=>D.find(d=>d.id==id)).filter(Boolean);
+let FLST=null;try{const v=new URLSearchParams(location.search).get("lst");if(v){const a=v.split(",").filter(id=>D.some(d=>d.id==id));if(a.length)FLST=a}}catch(e){}
+async function shareFav(){const L=S.fav.map(id=>D.find(d=>d.id==id)).filter(Boolean);if(!L.length)return;
+ const p=new URLSearchParams();for(const k of SK2){const v=S[k];if(v===undefined||v===null||v===""||(Array.isArray(v)&&!v.length))continue;p.set(k,Array.isArray(v)?v.join(","):String(v))}p.set("lst",L.map(d=>d.id).join(","));
+ const url=SITE+"?"+p.toString().replace(/%2C/g,","),text="Moje typy na wyjazd z Cheap Trip:\n"+L.map((d,i)=>`${i+1}. ${shareTxt(d)}`).join("\n")+"\n\nCała lista z cenami i planem:";
+ try{if(navigator.share){await navigator.share({title:"Cheap Trip: moje typy na wyjazd",text,url});return}}catch(e){if(e&&e.name=="AbortError")return}
+ try{await navigator.clipboard.writeText(text+" "+url);pulse("Lista skopiowana, wklej ją znajomym");return}catch(e){}
+ prompt("Skopiuj i wyślij znajomym:",text+" "+url)}
+function favDraw(){const c=$("#favd");if(!c)return;const SH=!!FLST,L=(FLST||S.fav).map(id=>D.find(d=>d.id==id)).filter(Boolean);
  const row=d=>{const f=bestFlight(d),Y=fares(dc(d),{anyMonth:true}).filter(x=>x.gc!==null),y=Y.length?min(Y):null,dt=x=>`${fmtD(x.out)} – ${fmtD(x.back)}`;
   return `<div class="fvi"><img src="img/s/${d.id}.webp" alt="" loading="lazy"><div class="fvt"><small>${esc(d.country)}</small><b>${esc(d.name)}</b>
   <p>${f?`Na Twój termin: <strong>${zl(f.ep??f.price)}</strong> lot w obie strony, ${dt(f)}`:`Na Twój termin brak lotu w bazie`}</p>
   ${y?(f&&(y.ep??y.price)>=(f.ep??f.price)?`<p class="note">To najtańszy termin w całym roku.</p>`:`<p class="note">Najtaniej w ciągu roku: ${zl(y.ep??y.price)}, ${dt(y)} ${zO(y.from)}</p>`):""}
-  <div class="fvb"><button type="button" class="btn sm c" data-open="${d.id}">Szczegóły i koszt</button><button type="button" class="btn sm" data-unfav="${d.id}">Usuń</button></div></div></div>`};
- c.innerHTML=`<div class="cmph"><h2>Ulubione</h2><button class="x" id="favc" aria-label="Zamknij">${ic("x","")}</button></div>
- <p class="note">Twoje zapisane kierunki. Ceny za osobę, ${esc(ntT())}, lotniska: ${S.org?esc(orgT()):"dowolne w Polsce"}. Lista zostaje w tej przeglądarce.</p>
+  <div class="fvb"><button type="button" class="btn sm c" data-open="${d.id}">Szczegóły i koszt</button>${SH?"":`<button type="button" class="btn sm" data-share="${d.id}">${ic("send","")}Wyślij</button><button type="button" class="btn sm" data-unfav="${d.id}">Usuń</button>`}</div></div></div>`};
+ c.innerHTML=`<div class="cmph"><h2>${SH?"Lista od znajomego":"Ulubione"}</h2><button class="x" id="favc" aria-label="Zamknij">${ic("x","")}</button></div>
+ ${SH?`<p class="note">Ktoś wysłał Ci swoje typy na wyjazd. Ceny są z dzisiaj, za osobę, ${esc(ntT())}.</p><div class="fvs"><button type="button" class="btn c" id="favadd">${ic("heart","")}Dodaj wszystkie do moich ulubionych</button></div>`:L.length?`<div class="fvs"><button type="button" class="btn c" id="favsh">${ic("send","")}Wyślij całą listę znajomym</button></div>`:""}
+ ${SH?"":`<p class="note">Twoje zapisane kierunki. Ceny za osobę, ${esc(ntT())}, lotniska: ${S.org?esc(orgT()):"dowolne w Polsce"}. Lista zostaje w tej przeglądarce.</p>`}
  <div class="fvl">${L.length?L.map(row).join(""):`<p class="note">Nic tu jeszcze nie ma. Kliknij serduszko na karcie kierunku, a pojawi się w tym miejscu.</p>`}</div>`}
 function cmpOpen(){let c=$("#cmpd");if(!c){c=document.createElement("dialog");c.id="cmpd";c.className="cmpd";c.setAttribute("aria-label","Porównanie wyjazdów");document.body.append(c);c.addEventListener("click",e=>{if(e.target==c||e.target.closest("#cmpc"))c.close();const o=e.target.closest("[data-open]");if(o){c.close();PUSHED=true;location.hash=o.dataset.open}})}
  const L=S.cmp.map(id=>{const d=D.find(x=>x.id==id);if(!d)return null;const x=XS.get(id)||{d,f:bestFlight(d)};const f=x.f,t=f?(x.t||trip(d,f)):null;return {d,f,t,c:cl(d),m:climM(d)}}).filter(Boolean);
@@ -1310,6 +1323,7 @@ renderTips();up();
 {const go=()=>{const sc=document.createElement("script");sc.src="times.js";sc.onload=()=>{RTP={};render();if(typeof cur!="undefined"&&cur&&dlg.open)drawD()};document.head.append(sc)};("requestIdleCallback" in window)?requestIdleCallback(go,{timeout:2500}):setTimeout(go,1200)}
 const h0=location.hash.slice(1);if(D.some(d=>d.id==h0))openD(h0);
 window.APPOK=1;{const t=$("#toast");if(t.textContent.startsWith("Wczytuję"))t.classList.remove("on")}if(window.GO0){$("#go").classList.remove("busy");$("#go").click()}
+if(FLST&&!location.hash)favOpen();
 }
 
 </script>
