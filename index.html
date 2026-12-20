@@ -512,6 +512,8 @@ td:last-child{padding-right:4px}
 .fvb .btn svg{width:15px;height:15px;margin-right:4px;vertical-align:-2px}
 
 .wdl{margin:-6px 0 12px;font-size:12.5px;color:var(--mute)}.wdl summary{cursor:pointer;list-style:none;display:block}.wdl summary::-webkit-details-marker{display:none}.wdl summary svg{width:13px;height:13px;opacity:.7;vertical-align:-2px;margin-right:5px}.wdl summary::after{content:"więcej";text-decoration:underline;margin-left:6px;opacity:.8;white-space:nowrap}.wdl[open] summary::after{content:"mniej"}.wdl p{margin:6px 0 0;line-height:1.45}
+
+.tbx{border:1px solid var(--line,rgba(0,0,0,.1));border-radius:14px;padding:14px 14px 10px;margin:0 0 14px;background:light-dark(#fff,rgba(255,255,255,.03))}.tbh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.tbx h3{margin:0 0 8px}.tbh span{font-size:15px}.tbh b{font-size:20px}.tbf{display:flex;gap:10px;margin:0 0 8px;line-height:1.35}.tbf svg{width:18px;height:18px;flex:none;margin-top:2px}.tbf span{display:flex;flex-direction:column}.tbf small{color:var(--mute);font-size:13px}.tbx .acts{margin:10px 0 4px}.tbo{margin-top:10px;border-top:1px solid var(--line,rgba(0,0,0,.08));padding-top:8px}.tbo small{color:var(--mute);font-size:12.5px;display:block;margin-bottom:4px}.tbo a{display:flex;justify-content:space-between;gap:10px;padding:7px 0;text-decoration:none;color:inherit;font-size:14px;border-bottom:1px dashed var(--line,rgba(0,0,0,.08))}.tbo a b:last-child{white-space:nowrap}.tbx .lnk{background:none;border:0;padding:8px 0 2px;color:inherit;text-decoration:underline;font:inherit;font-size:14px;cursor:pointer}.tot .btn svg{width:18px;height:18px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:2}
 /* Animacje przy przewijaniu. Działają tylko z klasą .mo-on na <html> (ustawia ją skrypt w <head>, gdy system nie prosi o ograniczenie ruchu). */
 @media (prefers-reduced-motion:no-preference){
 /* Wejście: nagłówek wyłania się słowo po słowie, potem opis i wyszukiwarka */
@@ -1091,14 +1093,26 @@ const TABS=[["ov","Kiedy jechać"],["plan","Plan dnia"],["loty","Loty"],["nocleg
 function openD(id){const d=D.find(x=>x.id==id);if(!d)return;cur=d;tab="ov";CALM=null;drawD();if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 const inp=d=>S.inp[d.id]||(S.inp[d.id]={stay:"",extra:"",fl:"",at:[]});
 function cost(d){return trip(d,bestFlight(d))}
+// Pole „Twój wyjazd” na górze szczegółów: lot liczony w cenie z przyciskiem kupna, nocleg i ceny z innych wybranych lotnisk
+function tbox(d,k){const f=k.f;if(!f)return `<section class="tbx"><h3>Loty</h3><p class="note">Na ten termin nie mamy ceny lotu. Sprawdź na żywo:</p>${acts(d,null)}</section>`;
+ const arr=f.src=="tp"?f.ap:f.to,by={};for(const g of fares(dc(d)).filter(g=>nOk(g.n)))if(!by[g.from]||g.price<by[g.from].price)by[g.from]=g;
+ const o=Object.values(by).filter(g=>g.from!=f.from&&flink(g)).sort((a,b)=>a.price-b.price).slice(0,6);
+ return `<section class="tbx"><div class="tbh"><h3>Twój wyjazd</h3><span><b>${zl(k.total)}</b> / os.</span></div>
+<p class="tbf">${ic("plane")}<span><b>${esc(f.al)}: ${esc(ORGNOM[f.from]||cname(f.from))} → ${esc(cname(arr&&arr.length==3&&AP[arr]?arr:d.iata))}</b><small>${fmtD(f.out)} → ${fmtD(f.back)} · ${f.n} ${nn(f.n)}${tmT(f)} · lot ${zl(f.price)} za osobę w 2 strony</small></span></p>
+${k.ho&&!k.own?`<p class="tbf">${ic("bed")}<span><b>${esc(k.ho.name)}</b><small>${esc(k.ho.ota)}${k.st!=null?` · nocleg ${zl(k.st)} za osobę`:""}</small></span></p>`:""}
+${acts(d,f)}
+${o.length?`<div class="tbo"><small>Ten sam kierunek z innych lotnisk (najtańszy termin):</small>${o.map(g=>`<a href="${esc(flink(g))}" target="_blank" rel="noopener"><span><b>${zO(g.from)}</b> · ${sdt(g.out)}–${sdt(g.back)} · ${esc(g.al)}</span><b>${zl(g.price)}</b></a>`).join("")}</div>`:""}
+<button class="lnk" data-t="loty">Wszystkie terminy i wyszukiwarki lotów</button></section>`}
+
 let FT=false;function drawD(){FT=!!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#dlg [data-t]"));const d=cur,y=dlg.scrollTop,fav=S.fav.includes(d.id),k=cost(d);
  dlg.innerHTML=`<div class="dh" style="${gr(d)}${HAS.has(d.id)?`;background:url(img/t/${d.id}.webp) center/cover`:""}">${HAS.has(d.id)?`<img src="img/${d.id}.jpg" alt="${esc(d.name)}" decoding="async">`:""}${CR[d.id]?`<span class="cr">Fot. ${esc(CR[d.id])}</span>`:""}<button class="x" aria-label="Zamknij">✕</button><div class="t">${ctry(d)}<h2 id="dt">${esc(d.name)}</h2><p>${esc(d.tag)}</p></div></div>
 <div class="db"><p class="lead">${esc(d.lead)}</p>
+${tbox(d,k)}
 <div class="chips">${d.flightHours?`<span>${ic("plane")}ok. ${String(d.flightHours).replace(".",",")} h lotu</span>`:""}<span>${ic("pass")}${esc(d.visa)}</span><span>${ic("cal")}sensownie od ${d.minDays} dni</span><a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${d.lat},${d.lng}" target="_blank" rel="noopener">${ic("globe")}360°: ${esc(d.svLabel)}</a><button class="btn l" data-fav="${d.id}" aria-pressed="${fav}" style="min-height:34px;padding:0 12px;font-size:14px">${ic("heart")}${fav?"W ulubionych":"Do ulubionych"}</button><button class="btn l" data-share="${d.id}" style="min-height:34px;padding:0 12px;font-size:14px">${ic("send")}Wyślij znajomym</button><button class="btn l" data-ics="${d.id}" style="min-height:34px;padding:0 12px;font-size:14px">${ic("cal")}Do kalendarza</button><button class="btn l" data-cmp="${d.id}" aria-pressed="${S.cmp.includes(d.id)}" style="min-height:34px;padding:0 12px;font-size:14px">${ic("cmp")}<span>${S.cmp.includes(d.id)?"W porównaniu":"Porównaj"}</span></button></div>${d.weed?`<details class="wdl"><summary>${ic("leaf")}Konopie: ${esc(d.weed.short)}</summary><p>${esc(d.weed.text)} ${ext(d.weed.source)?`<a href="${esc(d.weed.source)}" target="_blank" rel="noopener">źródło</a>`:""} Stan na ${esc(d.weed.asof)}, przepisy się zmieniają. Wwóz przez granicę jest przestępstwem wszędzie.</p></details>`:""}
 ${d.warn?`<p class="warn">${ic("warn")}<span>${esc(d.warn)}</span></p>`:""}
 <div class="tabs" role="tablist">${tabsOf(d).map(([k,t])=>`<button role="tab" data-t="${k}" aria-selected="${tab==k}">${t}</button>`).join("")}</div>
 <div class="pane" role="tabpanel">${pane(d)}</div></div>
-<div class="tot"><div><b>${k.known?zl(k.total):"–"}</b><small>${k.known?`za osobę: lot${k.gr?" + dojazd do "+(ORGN[k.f.from]||ABR[k.f.from]):""}${k.st?" + nocleg":""}${k.food&&S.eat?" + jedzenie":""}${k.tr?" + dojazd":""}${k.at?" + atrakcje":""}${k.ex?" + inne":""}`:"brak ceny lotu na ten termin"}</small></div>${tab=="koszt"?"":`<button class="btn" data-t="koszt">Policz koszt</button>`}</div>`;
+<div class="tot"><div><b>${k.known?zl(k.total):"–"}</b><small>${k.known?`za osobę: lot${k.gr?" + dojazd do "+(ORGN[k.f.from]||ABR[k.f.from]):""}${k.st?" + nocleg":""}${k.food&&S.eat?" + jedzenie":""}${k.tr?" + dojazd":""}${k.at?" + atrakcje":""}${k.ex?" + inne":""}`:"brak ceny lotu na ten termin"}</small></div>${k.f&&OJ(k.f)?`<button class="btn" data-tbx="1">${ic("plane","")}Kup loty</button>`:k.f&&flink(k.f)?`<a class="btn" href="${esc(flink(k.f))}" target="_blank" rel="noopener">${ic("plane","")}Kup lot</a>`:tab=="koszt"?"":`<button class="btn" data-t="koszt">Policz koszt</button>`}</div>`;
  dlg.scrollTop=y;const at=dlg.querySelector('[role=tab][aria-selected="true"]');if(at){const tl=at.parentElement;tl.scrollLeft=at.offsetLeft-tl.offsetLeft-(tl.clientWidth-at.offsetWidth)/2;if(FT)at.focus({preventScroll:true})}FT=false;initLive()}
 function cal(d){const o=MSEL();const cols=MONTHS.slice(0,12);
  const pr=cols.map(m=>{const r=fares(dc(d),{anyMonth:true}).filter(f=>f.ym==m&&nOk(f.n));return r.length?min(r).price:null});
@@ -1163,6 +1177,7 @@ if(tab=="biuro")return `<p style="margin-top:4px">Ceny wycieczek zorganizowanych
 }
 dlg.addEventListener("click",e=>{
  if(e.target==dlg||e.target.closest(".x")){dlg.close();return}
+ if(e.target.closest("[data-tbx]")){const x=dlg.querySelector(".tbx");if(x)x.scrollIntoView({behavior:"smooth",block:"start"});return}
  const t=e.target.closest("[data-t]");if(t){tab=t.dataset.t;drawD();dlg.querySelector(".tabs").scrollIntoView({block:"start"});{const a=dlg.querySelector(`.tabs [data-t="${tab}"]`);if(a)a.scrollIntoView({block:"nearest",inline:"center"})}return}
  const m=e.target.closest("[data-m]");if(m){const s=new Set(S.dm?[]:MSEL()),v=m.dataset.m;s.has(v)?s.delete(v):s.add(v);S.dm=0;S.mon=[...s].sort().join(",");up();drawD();return}
  const p=e.target.closest("[data-p]");if(p){S.plan=p.dataset.p;save();drawD()}
